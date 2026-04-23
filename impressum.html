@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html class="light" lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Impressum | Varvara Sharova Coaching</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "surface": "#FAFAF6",
+          "surface-container-low": "#F5F3EC",
+          "on-surface-variant": "#45474e",
+          "outline-variant": "#c5c6ce",
+        },
+        fontFamily: {
+          "headline": ["Lexend"],
+          "body": ["Lexend"],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  @font-face {
+    font-family: 'Lexend';
+    src: url('fonds/Lexend-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'EB Garamond';
+    src: url('fonds/EBGaramond-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: 400 800;
+    font-style: italic;
+    font-display: swap;
+  }
+  .serif-italic { font-family: 'EB Garamond', serif; font-style: italic; }
+  .ambient-shadow { box-shadow: 0px 4px 20px rgba(15,31,61,0.04), 0px 10px 40px rgba(15,31,61,0.06); }
+  #main-nav {
+    transition: background 300ms ease, box-shadow 300ms ease;
+  }
+  #main-nav.scrolled {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(15,31,61,0.06), 0 4px 24px rgba(15,31,61,0.06);
+  }
+</style>
+</head>
+<body class="bg-[#FAFAF6] text-[#0F1F3D] font-body">
+
+<!-- Nav -->
+<nav id="main-nav" class="bg-white border-b border-[#E5E3D8] sticky top-0 z-50">
+  <div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+    <a href="index.html" class="text-lg font-extrabold text-[#0F1F3D] tracking-tight leading-none">Varvara Sharova</a>
+    <a href="index.html#apply" class="bg-[#2952A3] text-white px-5 py-2.5 rounded-full text-xs font-bold tracking-widest hover:bg-[#0F1F3D] transition-colors duration-200">APPLY FOR A SPOT</a>
+  </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-6 sm:px-8 py-16 md:py-24">
+
+  <!-- Header -->
+  <div class="mb-12">
+    <span class="serif-italic text-[#2952A3] text-lg block mb-3">Rechtliche Angaben</span>
+    <h1 class="text-5xl md:text-6xl font-extrabold text-[#0F1F3D] tracking-tight leading-none mb-6">Impressum</h1>
+    <p class="text-on-surface-variant text-sm">Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</p>
+  </div>
+
+  <!-- Main content card -->
+  <div class="bg-white rounded-[20px] ambient-shadow p-8 md:p-10 space-y-10">
+
+    <!-- Anbieter -->
+    <div>
+      <h2 class="text-xs font-bold tracking-[0.2em] uppercase text-[#0F1F3D] mb-4">Anbieter</h2>
+      <div class="text-[#0F1F3D] space-y-1">
+        <p class="font-semibold">Varvara Sharova</p>
+        <p class="text-on-surface-variant">
+          <!-- АДРЕС: замени эту строку когда решишь вопрос с адресом -->
+          [Straße und Hausnummer]<br/>
+          [PLZ] München<br/>
+          Deutschland
+        </p>
+      </div>
+    </div>
+
+    <div class="h-px bg-[#E5E3D8]"></div>
+
+    <!-- Kontakt -->
+    <div>
+      <h2 class="text-xs font-bold tracking-[0.2em] uppercase text-[#0F1F3D] mb-4">Kontakt</h2>
+      <div class="space-y-2 text-[#0F1F3D]">
+        <div class="flex gap-3">
+          <span class="text-[#2952A3] font-bold shrink-0 text-sm">Tel.</span>
+          <a href="tel:+4915750181182" class="text-on-surface-variant hover:text-[#2952A3] transition-colors">+49 157 5018 1182</a>
+        </div>
+        <div class="flex gap-3">
+          <span class="text-[#2952A3] font-bold shrink-0 text-sm">E-Mail</span>
+          <a href="mailto:varvara.sharova@tum.de" class="text-on-surface-variant hover:text-[#2952A3] transition-colors">varvara.sharova@tum.de</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-px bg-[#E5E3D8]"></div>
+
+    <!-- Hinweis Gewerbe -->
+    <div>
+      <h2 class="text-xs font-bold tracking-[0.2em] uppercase text-[#0F1F3D] mb-4">Hinweis zur gewerblichen Tätigkeit</h2>
+      <p class="text-on-surface-variant text-sm leading-relaxed">
+        Die angebotenen Coaching-Leistungen werden derzeit ausschließlich unentgeltlich (pro bono) im Rahmen einer ICF-Zertifizierungsausbildung erbracht. Eine gewerbliche Tätigkeit im Sinne einer selbstständigen Erwerbstätigkeit liegt derzeit nicht vor. Eine Umsatzsteuer-Identifikationsnummer ist daher nicht erforderlich.
+      </p>
+    </div>
+
+    <div class="h-px bg-[#E5E3D8]"></div>
+
+    <!-- Berufsbezeichnung -->
+    <div>
+      <h2 class="text-xs font-bold tracking-[0.2em] uppercase text-[#0F1F3D] mb-4">Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+      <p class="text-on-surface-variant text-sm leading-relaxed">
+        Berufsbezeichnung: Coach (ICF-zertifiziert in Ausbildung)<br/>
+        Die Berufsbezeichnung „Coach" ist in Deutschland nicht gesetzlich geschützt und unterliegt keiner staatlich anerkannten Berufsordnung. Die Tätigkeit erfolgt auf Basis der Ethikrichtlinien des International Coaching Federation (ICF).
+      </p>
+    </div>
+
+    <div class="h-px bg-[#E5E3D8]"></div>
+
+    <!-- Haftung Inhalte -->
+    <div>
+      <h2 class="text-xs font-bold tracking-[0.2em] uppercase text-[#0F1F3D] mb-4">Haftung für Inhalte</h2>
+      <p class="text-on-surface-variant text-sm leading-relaxed">
+        Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+      </p>
+    </div>
+
+    <div class="h-px bg-[#E5E3D8]"></div>
+
+    <!-- Haftung Links -->
+    <div>
+      <h2 class="text-xs font-bold tracking-[0.2em] uppercase text-[#0F1F3D] mb-4">Haftung für Links</h2>
+      <p class="text-on-surface-variant text-sm leading-relaxed">
+        Mein Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+      </p>
+    </div>
+
+    <div class="h-px bg-[#E5E3D8]"></div>
+
+    <!-- Urheberrecht -->
+    <div>
+      <h2 class="text-xs font-bold tracking-[0.2em] uppercase text-[#0F1F3D] mb-4">Urheberrecht</h2>
+      <p class="text-on-surface-variant text-sm leading-relaxed">
+        Die durch die Seitenbetreiberin erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung der jeweiligen Autorin.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Back link -->
+  <div class="mt-10">
+    <a href="index.html" class="inline-flex items-center gap-2 text-sm font-bold text-[#0F1F3D] hover:text-[#2952A3] transition-colors">
+      ← Zurück zur Hauptseite
+    </a>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#0F1F3D] text-[#FAFAF6] py-8 mt-16">
+  <div class="max-w-7xl mx-auto px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <p class="text-xs text-[#FAFAF6]/40 uppercase tracking-widest">© 2026 Varvara Sharova. All rights reserved.</p>
+    <div class="flex gap-6">
+      <a href="impressum.html" class="text-[#FAFAF6]/60 hover:text-white text-xs transition-colors font-semibold">Impressum</a>
+      <a href="datenschutz.html" class="text-[#FAFAF6]/60 hover:text-white text-xs transition-colors">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+</script>
+
+</body>
+</html>
