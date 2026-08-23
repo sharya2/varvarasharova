@@ -191,6 +191,40 @@
     box-shadow: 0px 8px 32px rgba(15,31,61,0.10);
   }
 
+  /* ── Intro overlay: swirling questions ── */
+  #intro {
+    position: fixed; inset: 0; z-index: 100;
+    background: #0F1F3D; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 700ms cubic-bezier(0.16,1,0.3,1), opacity 700ms ease;
+  }
+  #intro.leaving { transform: translateY(-100%); opacity: 0.4; }
+  #intro.gone { display: none; }
+  @keyframes drawPath { to { stroke-dashoffset: 0; } }
+  @keyframes questionIn {
+    0%   { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+    15%  { opacity: 0.92; transform: translateY(0); filter: blur(0); }
+    85%  { opacity: 0.92; filter: blur(0); }
+    100% { opacity: 0; filter: blur(8px); }
+  }
+  .intro-q {
+    position: absolute; inset: 0; opacity: 0;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 0 1.75rem;
+    color: #B8CAEA; font-weight: 300;
+  }
+  #intro.playing .intro-q { animation: questionIn 2000ms ease var(--d, 0ms) 1 both; }
+  #intro .intro-name, #intro .intro-sub, #intro .intro-skip { opacity: 0; }
+  #intro.playing .intro-name { animation: fadeSlideUp 800ms cubic-bezier(0.16,1,0.3,1) 10000ms both; }
+  #intro.playing .intro-sub  { animation: fadeIn 700ms ease 10500ms both; }
+  #intro.playing .intro-skip { animation: fadeIn 600ms ease 11100ms both; }
+
+  /* Hero waits behind the intro, then plays its entrance */
+  body.intro-active .hero-label, body.intro-active .hero-title,
+  body.intro-active .hero-body, body.intro-active .hero-cta,
+  body.intro-active .hero-photo { animation: none; opacity: 0; }
+
   /* ── Responsive global fixes ── */
   @media (max-width: 640px) {
     .section-px { padding-left: 1.25rem; padding-right: 1.25rem; }
@@ -199,19 +233,22 @@
 </head>
 <body class="bg-surface text-on-background font-body selection:bg-secondary-container selection:text-on-secondary-container">
 
-<!-- Coming soon page -->
-<div id="coming-soon" class="min-h-screen bg-[#0F1F3D] flex flex-col items-center justify-center px-6 text-center">
-  <p class="font-body text-[#B8CAEA] text-sm tracking-widest uppercase mb-6">Varvara Sharova</p>
-  <h1 class="font-headline font-extrabold text-[#FAFAF6] text-4xl md:text-6xl leading-[1.05] tracking-tighter mb-4">
-    COACHING FOR PEOPLE<br>WHO DO IT THEIR <em class="text-[#B8CAEA] font-headline not-italic" style="font-family:'EB Garamond',serif;font-style:italic;">OWN</em> WAY
-  </h1>
-  <p class="font-body text-[#B8CAEA] text-base md:text-lg mt-4 max-w-md">
-    Coming soon.
-  </p>
-</div>
 
-<!-- Nav (hidden while coming soon is active) -->
-<div style="display:none">
+<!-- Intro: swirling questions -->
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <div class="absolute inset-0" aria-hidden="true">
+    <span class="intro-q text-lg md:text-2xl" style="--d:0ms">Where am I actually going?</span>
+    <span class="intro-q text-base md:text-xl" style="--d:2000ms">Why does no one around me get it?</span>
+    <span class="intro-q text-lg md:text-2xl" style="--d:4000ms">What if I'm wasting my time?</span>
+    <span class="intro-q text-base md:text-xl" style="--d:6000ms">Should I just do what everyone else does?</span>
+    <span class="intro-q text-lg md:text-2xl" style="--d:8000ms">What am I so afraid of?</span>
+  </div>
+  <div class="relative text-center px-6">
+    <p class="intro-name font-headline font-extrabold text-[#FAFAF6] text-3xl md:text-5xl tracking-tighter">Your own way.</p>
+    <p class="intro-sub serif-italic text-[#B8CAEA] text-lg md:text-xl mt-3">with Varvara Sharova</p>
+  </div>
+  <p class="intro-skip absolute bottom-8 left-1/2 -translate-x-1/2 text-[#B8CAEA]/60 text-xs tracking-widest uppercase">Click anywhere to continue</p>
+</div>
 
 <!-- Nav -->
 <nav id="main-nav" class="bg-white border-b border-[#E5E3D8] sticky top-0 z-50">
@@ -219,23 +256,23 @@
     <a href="#" class="flex items-baseline gap-1 group">
       <span class="text-lg font-extrabold text-[#0F1F3D] tracking-tight leading-none">Varvara Sharova</span>
     </a>
-    <div class="hidden md:flex items-center gap-6">
+    <div class="hidden lg:flex items-center gap-6">
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#coaching">What is coaching</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#who">Who it's for</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#about">About</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#how">How it works</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#faq">FAQ</a>
     </div>
-    <div class="hidden md:flex items-center gap-3">
+    <div class="hidden lg:flex items-center gap-3">
       <a href="#apply" class="bg-[#2952A3] text-white px-5 py-2.5 rounded-full text-xs font-bold tracking-widest hover:bg-[#0F1F3D] transition-colors duration-200">APPLY FOR A SPOT</a>
     </div>
-    <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Open menu">
+    <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-1" aria-label="Open menu">
       <span class="block w-5 h-0.5 bg-[#0F1F3D] rounded transition-all duration-200"></span>
       <span class="block w-5 h-0.5 bg-[#0F1F3D] rounded transition-all duration-200"></span>
       <span class="block w-5 h-0.5 bg-[#0F1F3D] rounded transition-all duration-200"></span>
     </button>
   </div>
-  <div id="mobileMenu" class="hidden md:hidden flex-col gap-0 border-t border-[#E5E3D8]">
+  <div id="mobileMenu" class="hidden lg:hidden flex-col gap-0 border-t border-[#E5E3D8]">
     <a href="#coaching" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors">What is coaching</a>
     <a href="#who" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors">Who it's for</a>
     <a href="#about" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors">About</a>
@@ -248,7 +285,7 @@
 <main>
 
 <!-- Hero -->
-<section class="min-h-[calc(100vh-68px)] flex flex-col md:flex-row items-stretch overflow-hidden">
+<section class="relative min-h-[calc(100vh-68px)] flex flex-col md:flex-row items-stretch overflow-hidden">
   <div class="w-full md:w-1/2 px-8 md:px-12 lg:px-16 py-12 md:py-16 flex flex-col justify-center">
     <h1 class="hero-title font-headline font-extrabold text-[#0F1F3D] text-5xl md:text-[66px] leading-[1.05] tracking-tighter mb-4">
       COACHING FOR PEOPLE WHO DO IT THEIR <em class="serif-italic text-[#2952A3]">OWN</em> WAY
@@ -257,7 +294,7 @@
       <span class="serif-italic text-2xl md:text-3xl text-[#2952A3] opacity-90 block">with Varvara Sharova</span>
     </div>
     <p class="hero-body text-lg text-on-surface-variant max-w-lg mb-10 leading-relaxed">
-      Figuring out your own path is harder than following someone else's. Coaching is how you do it without losing your way.
+      Figuring out your own path is harder than following someone else's. Coaching is how you do it without losing your way. Regular one-on-one sessions, focused on what's actually in front of you.
     </p>
     <div class="hero-cta flex flex-wrap items-center gap-4">
       <a href="#apply" class="bg-[#2952A3] text-[#FAFAF6] px-10 py-4 rounded-full font-semibold hover:bg-[#0F1F3D] transition-colors ambient-shadow">APPLY FOR A PRO BONO SPOT</a>
@@ -283,7 +320,7 @@
     </div>
     <div class="reveal reveal-delay-1 bg-white p-8 pt-10 pb-8 rounded-xl ambient-shadow flex flex-col">
       <span class="text-4xl font-bold text-outline-variant mb-6 block opacity-30">02</span>
-      <p class="font-medium text-[#0F1F3D]">You have ideas, energy, and good intentions — and somehow nothing moves forward.</p>
+      <p class="font-medium text-[#0F1F3D]">You have ideas, energy, and good intentions. Somehow nothing moves forward.</p>
     </div>
     <div class="reveal reveal-delay-2 bg-white p-8 pt-10 pb-8 rounded-xl ambient-shadow flex flex-col">
       <span class="text-4xl font-bold text-outline-variant mb-6 block opacity-30">03</span>
@@ -335,8 +372,22 @@
       <div class="reveal bg-white rounded-xl p-10 ambient-shadow flex flex-col justify-between">
         <div>
           <h3 class="text-2xl font-bold text-[#0F1F3D] mb-6">Not therapy. Not advice. Not a mentor telling you what to do.</h3>
+          <p class="text-on-surface-variant leading-relaxed mb-6">
+            Coaching is a conversation with a structure. You bring what's real: a decision, a pattern, a goal you keep not reaching. We work on it together. I don't have your answers. But I know how to ask the questions that get you there.
+          </p>
           <p class="text-on-surface-variant leading-relaxed mb-8">
-            Coaching is a conversation with a structure. You bring what's real — a decision, a pattern, a goal you keep not reaching. We work on it together. I don't have your answers. But I know how to ask the questions that get you there.
+            The difference from talking to a friend: a friend nods. Here there's a goal, a structure, and a step you commit to. We start the next session from what you actually did.
+          </p>
+          <div class="mb-8">
+            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3">What people bring:</p>
+            <ul class="space-y-2 text-sm text-on-surface-variant">
+              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>"Do I take the offer, or finally start my own thing?"</span></li>
+              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>"I've been putting off the launch for six months."</span></li>
+              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>"I said yes to the bigger role, and I don't feel ready for it."</span></li>
+            </ul>
+          </div>
+          <p class="font-semibold text-[#0F1F3D] leading-relaxed mb-8">
+            You leave each session with a clearer head, a concrete next step, and a plan you actually believe in.
           </p>
         </div>
         <div class="bg-[#2952A3]/5 p-8 rounded-lg">
@@ -351,7 +402,7 @@
           <ul class="space-y-4">
             <li class="flex items-start gap-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#82a7fd" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-              <span>Figure out what's really going on — not just the surface problem</span>
+              <span>Figure out what's really going on, not just the surface problem</span>
             </li>
             <li class="flex items-start gap-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#82a7fd" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
@@ -386,49 +437,17 @@
         <h4 class="text-sm font-bold text-[#0F1F3D] mb-4 tracking-widest uppercase">Ready for Change</h4>
         <ul class="text-sm text-on-surface-variant space-y-3">
           <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You've hit a wall and can't see a way forward</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You keep putting something off — quit, pivot, launch — and it's time</span></li>
+          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You keep putting off something big: quit, pivot, launch. It's time.</span></li>
           <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You're figuring out who you want to be, and you're done waiting</span></li>
         </ul>
       </div>
       <div class="reveal reveal-delay-1 bg-white p-8 rounded-xl ambient-shadow hover:ring-2 hover:ring-[#2952A3]/20 transition-all">
-        <h4 class="text-sm font-bold text-[#0F1F3D] mb-4 tracking-widest uppercase">Internationals</h4>
+        <h4 class="text-sm font-bold text-[#0F1F3D] mb-4 tracking-widest uppercase">Internationals in Germany</h4>
         <ul class="text-sm text-on-surface-variant space-y-3">
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You want to find work abroad — or land something better where you are</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You've been making yourself smaller in rooms where you should take up space</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You're burning out doing everything yourself</span></li>
+          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You built expertise somewhere else, and now you're proving it exists all over again</span></li>
+          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You're stuck between the job you're overqualified for and the one you can't get yet</span></li>
+          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You're deciding whether this move was worth it, and what happens if it wasn't</span></li>
         </ul>
-      </div>
-      <div class="reveal bg-white p-8 rounded-xl ambient-shadow hover:ring-2 hover:ring-[#2952A3]/20 transition-all">
-        <h4 class="text-sm font-bold text-[#0F1F3D] mb-4 tracking-widest uppercase">Experts</h4>
-        <ul class="text-sm text-on-surface-variant space-y-3">
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You have something to say — and it's time to start saying it publicly</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You want confidence that doesn't depend on what others think</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You keep almost launching something, and you're done with almost</span></li>
-        </ul>
-      </div>
-      <div class="reveal reveal-delay-1 bg-white p-8 rounded-xl ambient-shadow hover:ring-2 hover:ring-[#2952A3]/20 transition-all">
-        <h4 class="text-sm font-bold text-[#0F1F3D] mb-4 tracking-widest uppercase">ADHD / ASD</h4>
-        <ul class="text-sm text-on-surface-variant space-y-3">
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You need structure that fits how your brain works, not how everyone else's does</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>Hyperfocus is a superpower you haven't figured out how to use yet</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You want a coach who understands neurodivergence — and doesn't pathologize it</span></li>
-        </ul>
-      </div>
-      <div class="reveal bg-white p-8 rounded-xl ambient-shadow md:col-span-2 hover:ring-2 hover:ring-[#2952A3]/20 transition-all">
-        <div class="flex flex-col md:flex-row gap-8">
-          <div class="flex-1">
-            <h4 class="text-sm font-bold text-[#0F1F3D] mb-4 tracking-widest uppercase">Founders</h4>
-            <ul class="text-sm text-on-surface-variant space-y-3">
-              <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You're stuck in operations and can't get to strategy</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You want to grow without burning yourself down in the process</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span>You want to trust your decisions, not second-guess everything</span></li>
-            </ul>
-          </div>
-          <div class="md:w-64 bg-[#0F1F3D] rounded-xl p-6 flex flex-col justify-between shrink-0">
-            <p class="serif-italic text-[#FAFAF6] text-lg leading-snug">you'll leave with a clearer head, a concrete next step, and a plan you actually believe in.</p>
-            <a href="#apply" class="mt-6 inline-block bg-[#FAFAF6] text-[#0F1F3D] px-5 py-2.5 rounded-full text-xs font-bold tracking-widest hover:bg-[#2952A3] hover:text-white transition-colors self-start">APPLY →</a>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -441,9 +460,9 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
       <div class="lg:col-span-5 space-y-8">
         <div class="space-y-4">
-          <h2 class="text-4xl md:text-5xl font-bold text-[#0F1F3D] tracking-tight leading-none">I'M VARVARA SHAROVA —<br/><span class="text-[#2952A3]">ICF LEVEL 2 COACH</span></h2>
+          <h2 class="text-4xl md:text-5xl font-bold text-[#0F1F3D] tracking-tight leading-none">I'M VARVARA SHAROVA<br/><span class="text-[#2952A3]">COACH PRACTICING TO ICF STANDARDS</span></h2>
         </div>
-        <div class="relative group">
+        <div class="relative group max-w-[280px]">
           <div class="overflow-hidden rounded-[20px] aspect-[4/5] ambient-shadow">
             <img alt="Varvara Sharova" class="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-105" src="3.jpg">
           </div>
@@ -454,24 +473,23 @@
       </div>
       <div class="lg:col-span-7 space-y-8">
         <div class="bg-white rounded-xl p-8 ambient-shadow space-y-4">
-          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase">I've been where you are.</h3>
+          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase">My path.</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Left Russia at 16 for a student exchange — new country, new language, alone</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Switched from humanities to tech mid-way — and building a career there</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Learned English and German from scratch</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Currently studying at TUM (Technical University of Munich)</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>ICF Level 2 certification in progress</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Left Russia alone at 16 for a student exchange</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Moved to Germany for good five years ago, learned English and German along the way</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Did humanities in Moscow. Never planned on tech, never saw it coming</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Switched to business management and tech after the move anyway</span></li>
           </ul>
         </div>
         <div class="bg-surface-container-high/40 rounded-xl p-8 space-y-4">
           <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase">Now:</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Coaching international clients in English and Russian</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Building a personal brand from Munich</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Proving — again — that reinvention is always an option</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>And helping my clients do the same — through ICF-standard coaching</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>At TUM: bachelor's done, master's in progress</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Training as a coach in a program accredited at Level 2 by the ICF (International Coaching Federation, the main global body for coaches)</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Working a job I actually like through the SAP STAR program</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Living in Munich, biking everywhere, with friends and close people who value me</span></li>
           </ul>
-          <p class="serif-italic text-[#2952A3] text-lg pt-2">imposter syndrome? been there.</p>
+          <p class="serif-italic text-[#2952A3] text-lg pt-2">Ups and downs getting here. I like my life.</p>
         </div>
       </div>
     </div>
@@ -514,21 +532,28 @@
             <p class="text-on-surface-variant">You implement, experiment, and bring what happened back to the next session.</p>
           </div>
         </div>
+        <div class="flex gap-6">
+          <span class="text-4xl font-bold text-[#2952A3]/20 shrink-0">04</span>
+          <div>
+            <h4 class="font-bold text-[#0F1F3D] text-lg mb-1">CLOSING SESSION <span class="text-on-surface-variant font-normal text-sm">/ 30 min</span></h4>
+            <p class="text-on-surface-variant">We check back against where you started, name what actually changed, and close the work properly instead of just stopping.</p>
+          </div>
+        </div>
       </div>
     </div>
     <div class="lg:w-1/2">
       <div class="bg-white rounded-xl p-10 ambient-shadow border-t-4 border-[#2952A3]">
         <p class="text-xs font-bold text-[#2952A3] tracking-widest uppercase mb-2">welcome to</p>
         <h3 class="text-2xl font-bold text-[#0F1F3D] mb-2">PRO BONO COACHING</h3>
-        <p class="text-sm text-on-surface-variant serif-italic mb-8">50 minutes · Online via Zoom · Weekly or bi-weekly · Max 6 sessions per person</p>
+        <p class="text-sm text-on-surface-variant serif-italic mb-8">50 minutes · Online via Google Meet · Weekly or bi-weekly · Max 6 sessions per person, including the closing session</p>
         <div class="space-y-5 mb-8">
           <div>
             <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3">What this means in practice:</p>
             <ul class="space-y-2 text-sm text-on-surface-variant">
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Full coaching sessions — same structure, same standards as paid</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Confidential. Always.</span></li>
+              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Full coaching sessions, same structure and standards as paid</span></li>
+              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Confidential, within the ICF Code of Ethics</span></li>
               <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>I may ask for a short written reflection after we finish (optional)</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Limited spots — I'm selective about who I take on</span></li>
+              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span>Limited spots. I'm selective about who I take on</span></li>
             </ul>
           </div>
           <div>
@@ -540,17 +565,17 @@
           </div>
         </div>
         <a href="#apply" class="block w-full bg-[#0F1F3D] text-white py-4 rounded-full font-bold text-sm text-center hover:bg-[#2952A3] transition-colors">APPLY FOR A PRO BONO SPOT</a>
-        <p class="text-center mt-4 text-xs text-on-surface-variant">I review applications and get back within 48 hours. No spot? I'll add you to the waitlist.</p>
+        <p class="text-center mt-4 text-xs text-on-surface-variant">I review applications and get back within 4 business days. No spot? I'll add you to the waitlist.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Waitlist — hidden; remove "hidden" class to show when spots are full -->
+<!-- Waitlist (hidden; remove "hidden" class to show when spots are full) -->
 <section id="waitlist" class="hidden py-16 md:py-24 px-5 sm:px-8 bg-[#0F1F3D] text-white">
   <div class="max-w-2xl mx-auto text-center">
     <h2 class="reveal text-4xl md:text-5xl font-bold mb-4">JOIN THE WAITLIST</h2>
-    <p class="reveal reveal-delay-1 text-white/70 text-lg mb-10">Spots are limited. Leave your email — I'll reach out when one opens, or when paid sessions launch.</p>
+    <p class="reveal reveal-delay-1 text-white/70 text-lg mb-10">Spots are limited. Leave your email and I'll reach out when one opens, or when paid sessions launch.</p>
     <form class="reveal reveal-delay-2 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleWaitlist(event)">
       <input type="email" required placeholder="Your email address" class="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#82a7fd] text-sm">
       <button type="submit" class="bg-white text-[#0F1F3D] px-8 py-3 rounded-full font-bold text-sm hover:bg-[#2952A3] hover:text-white transition-colors shrink-0">JOIN WAITLIST</button>
@@ -574,7 +599,7 @@
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </div>
       <div class="accordion-body"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Coaching isn't the right fit if you're in acute mental health crisis — a therapist is the right person then. It also won't work if you're looking for someone to tell you what to do. Coaching works when you're ready to take responsibility and act.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Coaching isn't the right fit if you're in acute mental health crisis. A therapist is the right person then. It also won't work if you're looking for someone to tell you what to do. Coaching works when you're ready to take responsibility and act.</p>
       </div></div>
     </div>
 
@@ -584,7 +609,7 @@
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </div>
       <div class="accordion-body"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Depends on your goal. Specific questions get resolved in 3–4 sessions. Bigger shifts — career, direction, confidence — usually take 6–10. We'll figure it out together after the intro call.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Depends on your goal. Specific questions get resolved in 3–4 sessions. Bigger shifts, like career, direction, or confidence, usually take 6–10. Within pro bono we'll scope a goal that fits six, including a short closing session at the end. We'll figure it out together after the intro call.</p>
       </div></div>
     </div>
 
@@ -594,7 +619,7 @@
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </div>
       <div class="accordion-body"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Most people notice a shift after the first 1–2 sessions — more clarity, less noise in their head. Bigger changes show up over 4–8 sessions, depending on how actively you work between them.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Most people notice a shift after the first 1–2 sessions: more clarity, less noise in their head. Bigger changes show up over 4–8 sessions, depending on how actively you work between them.</p>
       </div></div>
     </div>
 
@@ -604,7 +629,7 @@
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </div>
       <div class="accordion-body"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">English or Russian — your choice. Both feel equally natural to me.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">English or Russian, your choice. Both feel equally natural to me.</p>
       </div></div>
     </div>
 
@@ -614,7 +639,7 @@
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </div>
       <div class="accordion-body"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Until I complete my ICF certification hours. After that, I move to paid sessions. Waitlist members hear first.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Until I complete the supervised coaching hours my training requires. After that, I move to paid sessions. Waitlist members hear first.</p>
       </div></div>
     </div>
 
@@ -624,7 +649,7 @@
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </div>
       <div class="accordion-body"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Real coaching. ICF standards, confidential, supervised. The only difference from paid is the price — zero while I build my certification hours. You get the same sessions. I get the hours I need. Fair exchange.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">Real coaching. ICF standards, confidential within the ICF Code of Ethics, supervised. The only difference from paid is the price. Zero while I build the supervised hours my training requires. You get the same sessions. I get the hours I need. Fair exchange.</p>
       </div></div>
     </div>
 
@@ -634,7 +659,7 @@
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </div>
       <div class="accordion-body"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">ICF Level 2 requires a minimum number of supervised hours with real clients. Pro bono coaching is a standard part of coach training worldwide — not charity, not a discount. A deliberate trade.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6">My ICF Level 2 training requires a minimum number of supervised hours with real clients. Pro bono coaching is a standard part of coach training worldwide. Not charity, not a discount. A deliberate trade.</p>
       </div></div>
     </div>
 
@@ -645,7 +670,7 @@
 <section id="apply" class="py-16 md:py-24 px-5 sm:px-8 bg-surface-container-low">
   <div class="max-w-2xl mx-auto text-center">
     <h2 class="reveal text-4xl md:text-5xl font-bold text-[#0F1F3D] mb-4">APPLY FOR A<br/><span class="serif-italic text-[#2952A3]">pro bono spot.</span></h2>
-    <p class="reveal reveal-delay-1 text-on-surface-variant mb-10">Takes 3 minutes. I review applications and get back within 48 hours.</p>
+    <p class="reveal reveal-delay-1 text-on-surface-variant mb-10">Takes 3 minutes. I review applications and get back within 4 business days.</p>
     <a href="https://forms.gle/1PJELwv8xzkfQRui6" target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-2 inline-block bg-[#0F1F3D] text-white px-10 py-4 rounded-full font-bold text-sm tracking-widest hover:bg-[#2952A3] transition-colors">APPLY NOW</a>
   </div>
 </section>
@@ -657,19 +682,17 @@
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full px-8 py-12 max-w-7xl mx-auto">
     <div class="space-y-4">
       <div class="text-lg font-bold">Varvara Sharova</div>
-      <p class="text-[#FAFAF6]/60 text-sm max-w-xs serif-italic">ICF Level 2 coaching. Real sessions. Zero cost — for now.</p>
+      <p class="text-[#FAFAF6]/60 text-sm max-w-xs serif-italic">Coaching to ICF standards. Real sessions. Zero cost, for now.</p>
     </div>
     <div class="grid grid-cols-2 gap-4">
       <div class="flex flex-col gap-3">
         <a href="#about" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors">About</a>
         <a href="#how" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors">How it works</a>
         <a href="#who" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors">Who it's for</a>
-        <a href="#reviews" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors">Reviews</a>
         <a href="#faq" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors">FAQ</a>
       </div>
       <div class="flex flex-col gap-3">
         <a href="https://www.linkedin.com/in/vsharova/" target="_blank" rel="noopener noreferrer" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors">LinkedIn</a>
-        <a href="mailto:varvara.sharova@tum.de" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors">Email</a>
       </div>
     </div>
     <div class="space-y-4">
@@ -687,6 +710,38 @@
 </footer>
 
 <script>
+  // ── Intro: path line ────────────────────────────────────────
+  (function () {
+    const intro = document.getElementById('intro');
+    if (!intro) return;
+    let seen = false;
+    try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hidden = getComputedStyle(intro).display === 'none'; // coming-soon mode
+
+    if (hidden || seen || reduced) {
+      intro.classList.add('gone');
+      document.body.classList.add('site-ready');
+      return;
+    }
+
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    document.body.classList.add('intro-active');
+    document.body.style.overflow = 'hidden';
+    intro.classList.add('playing');
+
+    intro.addEventListener('click', leave, { once: true });
+    intro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') leave(); }, { once: true });
+
+    function leave() {
+      intro.classList.add('leaving');
+      document.body.style.overflow = '';
+      document.body.classList.remove('intro-active');
+      document.body.classList.add('site-ready');
+      setTimeout(() => intro.classList.add('gone'), 750);
+    }
+  })();
+
   // ── Hamburger ──────────────────────────────────────────────
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -745,6 +800,5 @@
     e.target.reset();
   }
 </script>
-</div><!-- end hidden site content -->
 </body>
 </html>
