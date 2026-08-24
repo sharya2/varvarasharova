@@ -135,6 +135,18 @@ Site is English-first. Russian version of all copy exists in `website_copy_EN_RU
 
 ---
 
+## ICF naming rules (ethics — do not violate)
+
+Until Varvara holds the Level 2 certificate, the site must say **"coach practicing to ICF standards"** — never "ICF coach", "ICF Level 2 coach" or "certified coach". Ladder (per ICF Code of Ethics 5.1 and Psychodemia handbook):
+
+1. During training: "coach practicing to ICF standards" ← **current**
+2. After Level 2 certificate: "certified coach (ICF Level 2 program)"
+3. After ICF ACC/PCC credential: "ICF certified coach, ACC/PCC"
+
+Also: never promise unconditional confidentiality ("always") — the ICF code requires stating legal exceptions.
+
+---
+
 ## What NOT to do
 
 - Don't suggest copy that sounds like a generic coaching site
