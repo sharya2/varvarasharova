@@ -708,7 +708,7 @@
   <div class="max-w-2xl mx-auto text-center">
     <h2 class="reveal text-4xl md:text-5xl font-bold text-[#0F1F3D] mb-4" data-i18n="applyH2">APPLY FOR A<br/><span class="serif-italic text-[#2952A3]">pro bono spot.</span></h2>
     <p class="reveal reveal-delay-1 text-on-surface-variant mb-10" data-i18n="applyP">Takes 3 minutes. I review applications and get back within 4 business days.</p>
-    <a href="https://forms.gle/1PJELwv8xzkfQRui6" target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-2 inline-block bg-[#0F1F3D] text-white px-10 py-4 rounded-full font-bold text-sm tracking-widest hover:bg-[#2952A3] transition-colors" data-i18n="applyNow">APPLY NOW</a>
+    <a href="https://forms.gle/1PJELwv8xzkfQRui6" data-i18n-href="applyFormUrl" target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-2 inline-block bg-[#0F1F3D] text-white px-10 py-4 rounded-full font-bold text-sm tracking-widest hover:bg-[#2952A3] transition-colors" data-i18n="applyNow">APPLY NOW</a>
   </div>
 </section>
 
@@ -972,6 +972,8 @@
       applyP: "Займёт 3 минуты. Читаю заявки и отвечаю в течение 4 рабочих дней.",
       applyNow: "ПОДАТЬ ЗАЯВКУ",
 
+      applyFormUrl: "https://forms.gle/kY9JUHUKJEp9VnTS9",
+
       footerTagline: "Коучинг по стандартам ICF. Настоящие сессии. Пока — бесплатно.",
       footerSpotsLimited: "Мест pro bono немного.",
       footerCopyright: "© 2026 Варвара Шарова. Все права защищены."
@@ -981,14 +983,15 @@
     const enAttrs = { title: document.title };
 
     const els = Array.from(document.querySelectorAll('[data-i18n]'));
-    const attrEls = Array.from(document.querySelectorAll('[data-i18n-placeholder], [data-i18n-aria-label]'));
+    const attrEls = Array.from(document.querySelectorAll('[data-i18n-placeholder], [data-i18n-aria-label], [data-i18n-href]'));
     const enCache = new Map();
     els.forEach(el => enCache.set(el, el.innerHTML));
     const enAttrCache = new Map();
     attrEls.forEach(el => {
       enAttrCache.set(el, {
         placeholder: el.getAttribute('placeholder'),
-        ariaLabel: el.getAttribute('aria-label')
+        ariaLabel: el.getAttribute('aria-label'),
+        href: el.getAttribute('href')
       });
     });
 
@@ -1009,8 +1012,10 @@
         const orig = enAttrCache.get(el);
         const phKey = el.getAttribute('data-i18n-placeholder');
         const ariaKey = el.getAttribute('data-i18n-aria-label');
+        const hrefKey = el.getAttribute('data-i18n-href');
         if (phKey) el.setAttribute('placeholder', lang === 'ru' && ru[phKey] ? ru[phKey] : orig.placeholder);
         if (ariaKey) el.setAttribute('aria-label', lang === 'ru' && ru[ariaKey] ? ru[ariaKey] : orig.ariaLabel);
+        if (hrefKey) el.setAttribute('href', lang === 'ru' && ru[hrefKey] ? ru[hrefKey] : orig.href);
       });
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
