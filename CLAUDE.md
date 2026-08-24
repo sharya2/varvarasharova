@@ -135,6 +135,35 @@ Site is English-first. Russian version of all copy exists in `website_copy_EN_RU
 
 ---
 
+## Two languages — how the build works
+
+The site is two real pages, not one page with a JS toggle:
+
+- `/` → `index.html` — English, **the single source of truth for all markup**
+- `/ru/` → `ru/index.html` — Russian, **generated, never edit by hand**
+
+Translations live in `i18n-ru.json`. Markup carries `data-i18n="key"` attributes
+(also `data-i18n-href`, `data-i18n-placeholder`, `data-i18n-aria-label`).
+
+After changing `index.html` or `i18n-ru.json`, always run:
+
+```bash
+node build-ru.mjs
+```
+
+It rebuilds `ru/index.html`: swaps text, sets `lang="ru"`, the Russian title and
+description, points canonical at `/ru/`, flips the language switcher's active
+state, and rewrites relative asset paths to absolute (the Russian page is one
+level deep). It warns about translation keys with no matching markup.
+
+Both pages carry `hreflang` alternates so search engines index them separately.
+The apply button points at a different Google Form per language.
+
+**If you edit `index.html` and forget to rebuild, the Russian page silently goes
+stale.** Rebuild and commit both.
+
+---
+
 ## ICF naming rules (ethics — do not violate)
 
 Until Varvara holds the Level 2 certificate, the site must say **"coach practicing to ICF standards"** — never "ICF coach", "ICF Level 2 coach" or "certified coach". Ladder (per ICF Code of Ethics 5.1 and Psychodemia handbook):
