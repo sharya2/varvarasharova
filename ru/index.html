@@ -87,21 +87,21 @@
 <style>
   @font-face {
     font-family: 'Lexend';
-    src: url('/fonds/Lexend-VariableFont_wght.ttf') format('truetype');
+    src: url('/fonds/Lexend-VariableFont_wght.woff2') format('woff2');
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: 'Onest';
-    src: url('/fonds/Onest-VariableFont_wght.ttf') format('truetype');
+    src: url('/fonds/Onest-VariableFont_wght.woff2') format('woff2');
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: 'EB Garamond';
-    src: url('/fonds/EBGaramond-Italic-VariableFont_wght.ttf') format('truetype');
+    src: url('/fonds/EBGaramond-Italic-VariableFont_wght.woff2') format('woff2');
     font-weight: 400 800;
     font-style: italic;
     font-display: swap;
@@ -220,6 +220,22 @@
   }
   .accordion-item[data-open="true"] .accordion-icon {
     transform: rotate(45deg);
+  }
+  .accordion-header {
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  /* Keyboard users need to see where they are; mouse users never see this. */
+  .accordion-header:focus-visible,
+  .lang-btn:focus-visible,
+  #hamburger:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #2952A3;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
   .accordion-item {
     transition: box-shadow 200ms ease;
@@ -347,7 +363,7 @@
   </div>
   <div class="hero-photo w-full md:w-1/2 px-8 md:px-12 lg:px-16 py-12 md:py-16 flex items-center justify-center">
     <div class="w-full md:w-5/6 aspect-square rounded-[20px] overflow-hidden ambient-shadow">
-      <img alt="Varvara Sharova" class="w-full h-full object-cover object-center" src="/1.jpg">
+      <img alt="Varvara Sharova" class="w-full h-full object-cover object-center" src="/1.jpg" width="1080" height="1080" fetchpriority="high" decoding="async">
     </div>
   </div>
 </section>
@@ -372,7 +388,7 @@
     <!-- Photo spans both rows -->
     <div class="reveal from-right row-span-2 flex flex-col rounded-xl overflow-hidden hidden lg:flex">
       <div class="flex-1 overflow-hidden">
-        <img alt="Varvara Sharova" class="w-full h-full object-cover object-top" src="/2.jpg">
+        <img alt="Varvara Sharova" class="w-full h-full object-cover object-top" src="/2.jpg" width="1080" height="1080" loading="lazy" decoding="async">
       </div>
       <div class="bg-[#0F1F3D] px-7 py-6 shrink-0">
         <p class="serif-italic text-[#FAFAF6] text-lg leading-snug mb-5" data-i18n="painQuote">"Да? Давайте поговорим. Я как раз для этого здесь."</p>
@@ -395,7 +411,7 @@
     <!-- Mobile photo (shown only on small screens) -->
     <div class="reveal lg:hidden flex flex-col rounded-xl overflow-hidden">
       <div class="aspect-[4/5] overflow-hidden">
-        <img alt="Varvara Sharova" class="w-full h-full object-cover object-top" src="/2.jpg">
+        <img alt="Varvara Sharova" class="w-full h-full object-cover object-top" src="/2.jpg" width="1080" height="1080" loading="lazy" decoding="async">
       </div>
       <div class="bg-[#0F1F3D] px-7 py-6">
         <p class="serif-italic text-[#FAFAF6] text-lg leading-snug mb-5" data-i18n="painQuote">"Да? Давайте поговорим. Я как раз для этого здесь."</p>
@@ -497,7 +513,7 @@
         </div>
         <div class="relative group max-w-[280px]">
           <div class="overflow-hidden rounded-[20px] aspect-[4/5] ambient-shadow">
-            <img alt="Varvara Sharova" class="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-105" src="/3.jpg">
+            <img alt="Varvara Sharova" class="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-105" src="/3.jpg" width="1080" height="1080" loading="lazy" decoding="async">
           </div>
           <div class="mt-4">
             <span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold" data-i18n="aboutCaption">Мюнхен, Германия · Онлайн</span>
@@ -633,72 +649,72 @@
   </div>
   <div class="lg:w-2/3 space-y-3">
 
-    <div class="accordion-item reveal reveal-delay-1 bg-white rounded-xl ambient-shadow cursor-pointer" data-open="false">
-      <div class="accordion-header flex justify-between items-center px-6 py-5 gap-4">
+    <div class="accordion-item reveal reveal-delay-1 bg-white rounded-xl ambient-shadow" data-open="false">
+      <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-1">
         <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ1">Кому коучинг НЕ подойдёт?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
-      </div>
-      <div class="accordion-body"><div class="accordion-body-inner">
+      </button>
+      <div class="accordion-body" id="faq-panel-1" role="region"><div class="accordion-body-inner">
         <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA1">Коучинг не подойдёт, если вы сейчас в остром состоянии — тут нужен психотерапевт, а не коуч. И не сработает, если вы ждёте, что вам скажут, как правильно. Коучинг работает там, где есть готовность взять ответственность и что-то делать.</p>
       </div></div>
     </div>
 
-    <div class="accordion-item reveal reveal-delay-2 bg-white rounded-xl ambient-shadow cursor-pointer" data-open="false">
-      <div class="accordion-header flex justify-between items-center px-6 py-5 gap-4">
+    <div class="accordion-item reveal reveal-delay-2 bg-white rounded-xl ambient-shadow" data-open="false">
+      <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-2">
         <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ2">Сколько сессий понадобится?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
-      </div>
-      <div class="accordion-body"><div class="accordion-body-inner">
+      </button>
+      <div class="accordion-body" id="faq-panel-2" role="region"><div class="accordion-body-inner">
         <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA2">Зависит от задачи. Конкретный вопрос обычно закрывается за 3–4 встречи. Большие темы — карьера, направление, уверенность в себе — занимают 6–10. В pro bono формате мы подберём цель, которая уложится в шесть, включая короткую завершающую. Поймём после знакомства.</p>
       </div></div>
     </div>
 
-    <div class="accordion-item reveal reveal-delay-3 bg-white rounded-xl ambient-shadow cursor-pointer" data-open="false">
-      <div class="accordion-header flex justify-between items-center px-6 py-5 gap-4">
+    <div class="accordion-item reveal reveal-delay-3 bg-white rounded-xl ambient-shadow" data-open="false">
+      <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-3">
         <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ3">Когда будут видны результаты?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
-      </div>
-      <div class="accordion-body"><div class="accordion-body-inner">
+      </button>
+      <div class="accordion-body" id="faq-panel-3" role="region"><div class="accordion-body-inner">
         <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA3">Обычно уже после первых одной-двух встреч становится яснее в голове и тише внутри. Более серьёзные сдвиги — за 4–8 сессий, зависит от того, сколько вы делаете между ними.</p>
       </div></div>
     </div>
 
-    <div class="accordion-item reveal reveal-delay-4 bg-white rounded-xl ambient-shadow cursor-pointer" data-open="false">
-      <div class="accordion-header flex justify-between items-center px-6 py-5 gap-4">
+    <div class="accordion-item reveal reveal-delay-4 bg-white rounded-xl ambient-shadow" data-open="false">
+      <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-4">
         <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ4">На каком языке проходят сессии?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
-      </div>
-      <div class="accordion-body"><div class="accordion-body-inner">
+      </button>
+      <div class="accordion-body" id="faq-panel-4" role="region"><div class="accordion-body-inner">
         <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA4">На русском или английском — как вам удобнее. Мне одинаково комфортно и так, и так.</p>
       </div></div>
     </div>
 
-    <div class="accordion-item reveal reveal-delay-5 bg-white rounded-xl ambient-shadow cursor-pointer" data-open="false">
-      <div class="accordion-header flex justify-between items-center px-6 py-5 gap-4">
+    <div class="accordion-item reveal reveal-delay-5 bg-white rounded-xl ambient-shadow" data-open="false">
+      <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-5">
         <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ5">Как долго будет доступен pro bono формат?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
-      </div>
-      <div class="accordion-body"><div class="accordion-body-inner">
+      </button>
+      <div class="accordion-body" id="faq-panel-5" role="region"><div class="accordion-body-inner">
         <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA5">Пока я не наберу супервизируемые часы, которых требует обучение. Дальше перейду на платные сессии. Те, кто в листе ожидания, узнают первыми.</p>
       </div></div>
     </div>
 
-    <div class="accordion-item reveal bg-white rounded-xl ambient-shadow cursor-pointer" data-open="false">
-      <div class="accordion-header flex justify-between items-center px-6 py-5 gap-4">
+    <div class="accordion-item reveal bg-white rounded-xl ambient-shadow" data-open="false">
+      <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-6">
         <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ6">Это настоящий коучинг?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
-      </div>
-      <div class="accordion-body"><div class="accordion-body-inner">
+      </button>
+      <div class="accordion-body" id="faq-panel-6" role="region"><div class="accordion-body-inner">
         <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA6">Настоящий. Стандарты ICF, конфиденциальность по Кодексу этики ICF, супервизия. От платного отличается только ценой — её нет, пока я набираю часы, которых требует обучение. Вы получаете полноценные сессии, я — нужные часы. Честный обмен.</p>
       </div></div>
     </div>
 
-    <div class="accordion-item reveal bg-white rounded-xl ambient-shadow cursor-pointer" data-open="false">
-      <div class="accordion-header flex justify-between items-center px-6 py-5 gap-4">
+    <div class="accordion-item reveal bg-white rounded-xl ambient-shadow" data-open="false">
+      <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-7">
         <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ7">Почему бесплатно?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
-      </div>
-      <div class="accordion-body"><div class="accordion-body-inner">
+      </button>
+      <div class="accordion-body" id="faq-panel-7" role="region"><div class="accordion-body-inner">
         <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA7">Обучение по программе ICF Level 2 требует определённого количества часов с реальными клиентами. Pro bono — стандартная часть подготовки коучей во всём мире. Это не благотворительность и не скидка, а осознанный обмен.</p>
       </div></div>
     </div>
@@ -785,8 +801,16 @@
   // ── Hamburger ──────────────────────────────────────────────
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+  hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.setAttribute('aria-controls', 'mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('hidden') === false;
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }));
 
   // ── Nav: glass on scroll + active link spy ─────────────────
   const nav = document.getElementById('main-nav');
@@ -843,13 +867,16 @@
 
   // ── Accordion (smooth grid-template-rows animation) ─────────
   document.querySelectorAll('.accordion-item').forEach(item => {
-    item.querySelector('.accordion-header').addEventListener('click', () => {
+    const header = item.querySelector('.accordion-header');
+    header.addEventListener('click', () => {
       const isOpen = item.dataset.open === 'true';
       document.querySelectorAll('.accordion-item').forEach(i => {
         i.dataset.open = 'false';
+        i.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
       });
       if (!isOpen) {
         item.dataset.open = 'true';
+        header.setAttribute('aria-expanded', 'true');
       }
     });
   });
