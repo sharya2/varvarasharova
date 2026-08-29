@@ -40,6 +40,32 @@ function replaceInner(html, key, value) {
   return { html, found: false };
 }
 
+// Removes an element (and its children) marked data-omit-ru — things that
+// belong on the English page but not the Russian one.
+function dropOmitted(html) {
+  let out = html;
+  let guard = 0;
+  while (out.includes('data-omit-ru') && guard++ < 50) {
+    const at = out.indexOf('data-omit-ru');
+    const open = out.lastIndexOf('<', at);
+    const tag = out.slice(open + 1).match(/^([a-zA-Z0-9]+)/)[1];
+    const openEnd = out.indexOf('>', at);
+    let depth = 1, i = openEnd + 1, cut = -1;
+    while (depth > 0 && i < out.length) {
+      const next = out.indexOf('<', i);
+      if (next === -1) break;
+      if (out.startsWith(`</${tag}`, next)) depth--;
+      else if (out.startsWith(`<${tag}`, next) &&
+               /[\s>/]/.test(out[next + tag.length + 1] || '')) depth++;
+      if (depth === 0) { cut = out.indexOf('>', next) + 1; break; }
+      i = next + 1;
+    }
+    if (cut === -1) break;
+    out = out.slice(0, open).replace(/\s+$/, '\n') + out.slice(cut);
+  }
+  return out;
+}
+
 let out = src;
 const missing = [];
 const unused = new Set(Object.keys(ru));
@@ -99,9 +125,8 @@ out = out.replace(
   `<link rel="canonical" href="${SITE}/ru/"/>`
 );
 
-// 5. Active state on the language switcher
-out = out.replace(/(class="lang-btn[^"]*?) active(" data-lang="en")/g, '$1$2');
-out = out.replace(/(class="lang-btn[^"]*?)(" data-lang="ru")/g, '$1 active$2');
+// 5. Drop English-only elements
+out = dropOmitted(out);
 
 // 6. Relative asset paths — the Russian page lives one level deep
 for (const asset of [

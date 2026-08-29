@@ -10,9 +10,6 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="favicon.svg"/>
 <link rel="canonical" href="https://varvarasharova.com/"/>
-<link rel="alternate" hreflang="en" href="https://varvarasharova.com/"/>
-<link rel="alternate" hreflang="ru" href="https://varvarasharova.com/ru/"/>
-<link rel="alternate" hreflang="x-default" href="https://varvarasharova.com/"/>
 <meta name="description" content="Coaching for people who do it their own way. One-on-one sessions to ICF standards, in English or Russian, online from Munich."/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
@@ -230,7 +227,6 @@
   }
   /* Keyboard users need to see where they are; mouse users never see this. */
   .accordion-header:focus-visible,
-  .lang-btn:focus-visible,
   #hamburger:focus-visible,
   a:focus-visible {
     outline: 2px solid #2952A3;
@@ -278,9 +274,6 @@
   body.intro-active .hero-body, body.intro-active .hero-cta,
   body.intro-active .hero-photo { animation: none; opacity: 0; }
 
-  /* ── Language switcher ── */
-  .lang-btn { color: #5A5A4A; }
-  .lang-btn.active { background: #0F1F3D; color: #FAFAF6; }
 
   /* ── Responsive global fixes ── */
   @media (max-width: 640px) {
@@ -321,10 +314,6 @@
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#faq" data-i18n="navFaq">FAQ</a>
     </div>
     <div class="hidden lg:flex items-center gap-3">
-      <div class="lang-switch flex items-center border border-[#0F1F3D]/15 rounded-full p-0.5 text-xs font-bold tracking-widest" role="group" aria-label="Language">
-        <a href="/" class="lang-btn px-3 py-1.5 rounded-full transition-colors active" data-lang="en" hreflang="en">EN</a>
-        <a href="/ru/" class="lang-btn px-3 py-1.5 rounded-full transition-colors" data-lang="ru" hreflang="ru">RU</a>
-      </div>
       <a href="#apply" class="bg-[#2952A3] text-white px-5 py-2.5 rounded-full text-xs font-bold tracking-widest hover:bg-[#0F1F3D] transition-colors duration-200" data-i18n="navCta">APPLY FOR A SPOT</a>
     </div>
     <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-1" aria-label="Open menu" data-i18n-aria-label="hamburgerAria">
@@ -339,10 +328,6 @@
     <a href="#about" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navAbout">About</a>
     <a href="#how" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navHow">How it works</a>
     <a href="#faq" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navFaq">FAQ</a>
-    <div class="lang-switch flex items-center gap-2 mx-8 my-4 border border-[#0F1F3D]/15 rounded-full p-0.5 text-xs font-bold tracking-widest w-fit" role="group" aria-label="Language">
-      <a href="/" class="lang-btn px-4 py-1.5 rounded-full transition-colors active" data-lang="en" hreflang="en">EN</a>
-      <a href="/ru/" class="lang-btn px-4 py-1.5 rounded-full transition-colors" data-lang="ru" hreflang="ru">RU</a>
-    </div>
     <a href="#apply" class="mx-8 my-4 bg-[#2952A3] text-white text-center py-3 rounded-full font-bold text-xs tracking-widest block" data-i18n="navCta">APPLY FOR A SPOT</a>
   </div>
 </nav>
@@ -763,7 +748,7 @@
         <a href="#who" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors" data-i18n="navWho">Who it's for</a>
         <a href="#faq" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors" data-i18n="navFaq">FAQ</a>
       </div>
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-3" data-omit-ru>
         <a href="https://www.linkedin.com/in/vsharova/" target="_blank" rel="noopener noreferrer" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors">LinkedIn</a>
       </div>
     </div>
@@ -775,8 +760,8 @@
   <div class="border-t border-white/10 pt-8 px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
     <p class="text-xs text-[#FAFAF6]/40 uppercase tracking-widest" data-i18n="footerCopyright">© 2026 Varvara Sharova. All rights reserved.</p>
     <div class="flex gap-6">
-      <a href="impressum.html" class="text-[#FAFAF6]/60 hover:text-white text-xs transition-colors font-semibold">Impressum</a>
-      <a href="datenschutz.html" class="text-[#FAFAF6]/60 hover:text-white text-xs transition-colors">Datenschutz</a>
+      <a href="impressum.html" class="text-[#FAFAF6]/60 hover:text-white text-xs transition-colors font-semibold" data-i18n="footerImpressum">Impressum</a>
+      <a href="datenschutz.html" class="text-[#FAFAF6]/60 hover:text-white text-xs transition-colors" data-i18n="footerDatenschutz">Datenschutz</a>
     </div>
   </div>
 </footer>
