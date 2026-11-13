@@ -275,6 +275,80 @@
   body.intro-active .hero-photo { animation: none; opacity: 0; }
 
 
+  /* ══ MAINTENANCE SCREEN (temporary) ══════════════════════════
+     Covers the whole site while the content is being rewritten.
+     To put the site back: delete this CSS block, the #rebuild-screen
+     markup after <body>, and the rebuild* keys in i18n-ru.json. */
+  body { overflow: hidden; }
+  /* The site itself stays in the source but is not rendered, so nothing
+     behind the screen is scrollable or reachable by keyboard. */
+  #intro, body > nav, body > main, body > footer { display: none !important; }
+
+  #rebuild-screen {
+    position: fixed; inset: 0; z-index: 200;
+    background: #0F1F3D; color: #FAFAF6;
+    display: flex; align-items: center; justify-content: center;
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 3rem 1.5rem;
+  }
+  #rebuild-screen .rb-inner { max-width: 44rem; width: 100%; text-align: left; }
+  #rebuild-screen .rb-pill {
+    display: inline-block; margin-bottom: 2rem;
+    border: 1px solid rgba(184,202,234,0.4); color: #B8CAEA;
+    border-radius: 9999px; padding: 0.4rem 0.9rem;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  #rebuild-screen .rb-title {
+    font-family: var(--font-headline); font-weight: 800;
+    font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.02;
+    letter-spacing: -0.03em; margin: 0;
+  }
+  #rebuild-screen .rb-title em { color: #B8CAEA; }
+  #rebuild-screen .rb-sub {
+    color: #B8CAEA; opacity: 0.9; font-size: clamp(1.1rem, 3vw, 1.6rem);
+    margin: 0.9rem 0 0;
+  }
+  #rebuild-screen .rb-body {
+    color: rgba(250,250,246,0.78); font-size: 1rem; line-height: 1.7;
+    max-width: 34rem; margin: 2rem 0 0;
+  }
+  #rebuild-screen .rb-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2.5rem;
+  }
+  #rebuild-screen .rb-cta {
+    display: inline-block; background: #FAFAF6; color: #0F1F3D;
+    padding: 1rem 2.25rem; border-radius: 9999px;
+    font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+    transition: background 200ms ease, color 200ms ease;
+  }
+  #rebuild-screen .rb-cta:hover { background: #B8CAEA; }
+  #rebuild-screen .rb-lang {
+    color: rgba(184,202,234,0.75); font-size: 0.8rem; letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(184,202,234,0.3); padding-bottom: 2px;
+    transition: color 200ms ease, border-color 200ms ease;
+  }
+  #rebuild-screen .rb-lang:hover { color: #FAFAF6; border-color: #FAFAF6; }
+  #rebuild-screen .rb-line {
+    position: absolute; bottom: 0; left: 0; height: 2px; width: 22%;
+    background: #2952A3; animation: rbSlide 7s cubic-bezier(0.45,0,0.55,1) infinite;
+  }
+  @keyframes rbSlide {
+    0%   { transform: translateX(-100%); }
+    50%  { transform: translateX(455%); }
+    100% { transform: translateX(-100%); }
+  }
+  .rb-caret {
+    display: inline-block; width: 0.4em; height: 0.78em; margin-left: 0.12em;
+    vertical-align: baseline; background: #2952A3;
+    animation: rbBlink 1.1s steps(1, end) infinite;
+  }
+  @keyframes rbBlink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    #rebuild-screen .rb-line { animation: none; width: 100%; opacity: 0.45; }
+    .rb-caret { animation: none; }
+  }
+  /* ══ end maintenance screen ═════════════════════════════════ */
+
   /* ── Responsive global fixes ── */
   @media (max-width: 640px) {
     .section-px { padding-left: 1.25rem; padding-right: 1.25rem; }
@@ -283,6 +357,23 @@
 </head>
 <body class="bg-surface text-on-background font-body selection:bg-secondary-container selection:text-on-secondary-container">
 
+
+<!-- ══ MAINTENANCE SCREEN (temporary) ══════════════════════════
+     Delete this block + the #rebuild-screen CSS to put the site back. -->
+<div id="rebuild-screen">
+  <div class="rb-inner">
+    <span class="rb-pill" data-i18n="rebuildLabel">BACK SOON</span>
+    <h1 class="rb-title" data-i18n="rebuildTitle">UNDER <em class="serif-italic">MAINTENANCE</em><span class="rb-caret" aria-hidden="true"></span></h1>
+    <p class="rb-sub serif-italic" data-i18n="rebuildSub">with Varvara Sharova</p>
+    <p class="rb-body" data-i18n="rebuildBody">This site needs a change, same as the rest of us.</p>
+    <div class="rb-actions">
+      <a class="rb-cta" href="https://t.me/tawtaw20" data-i18n-href="rebuildCtaHref" target="_blank" rel="noopener noreferrer" data-i18n="rebuildCta">WRITE TO ME</a>
+      <a class="rb-lang" href="/ru/" data-i18n-href="rebuildLangHref" data-i18n="rebuildLang">Русская версия</a>
+    </div>
+  </div>
+  <span class="rb-line" aria-hidden="true"></span>
+</div>
+<!-- ══ end maintenance screen ════════════════════════════════ -->
 
 <!-- Intro: swirling questions -->
 <div id="intro" role="button" aria-label="Skip intro" data-i18n-aria-label="introSkipAria" tabindex="0">
