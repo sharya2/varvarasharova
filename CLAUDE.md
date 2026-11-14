@@ -6,13 +6,13 @@ This file tells Claude everything it needs to know to work on this project witho
 
 ## Who this is for
 
-**Varvara Sharova** — TUM student, SAP STAR student, ICF Level 2 coach in training (certification starts May 2025). Based in Munich. Coaching international clients in English and Russian. Currently in pro bono phase — not yet registered as Selbstständige.
+**Varvara Sharova** — TUM student, SAP STAR student, ICF Level 2 coach in training (certification starts May 2025). Based in Munich. Coaching international clients in English and Russian. Pro bono phase is over (ended Nov 2026). Now paid or barter, terms agreed individually on the intro call — no prices published on the site. Not registered as Selbstständige and, as of Nov 2026, cannot register; see "German legal" below.
 
 ---
 
 ## What this project is
 
-A single-page coaching website. Currently live at localhost during development. Built with HTML/CSS/JS (Tailwind). Two versions exist in the same file — pro bono (current) and paid (future, swap 6 elements when ready).
+A single-page coaching website. Currently live at localhost during development. Built with HTML/CSS/JS (Tailwind). A full-screen maintenance screen is currently up on the English page only while the content is reworked (marked `data-omit-ru`, so the Russian page is open) — see the MAINTENANCE SCREEN markers in index.html.
 
 Key files in this project:
 - `index.html` — the website
@@ -79,14 +79,14 @@ This is not background info. It's the reason her positioning is credible. She ha
 
 ## Site sections (in order)
 
-1. **Nav** — wordmark left, links center, "APPLY FOR A SPOT" CTA right (pro bono) / "BOOK A CALL" (paid)
-2. **Hero** — headline + sub-label + body + CTA left, portrait photo right
+1. **Nav** — wordmark left, links center, "BOOK A CALL" CTA right
+2. **Hero** — EN: headline + sub-label + body + CTA left, portrait photo right. RU: no big photo — full-width headline, then a byline (small round photo + "с Варварой Шаровой" + "коуч, практикующий по стандартам ICF"), body, CTA
 3. **Pain points** — headline + 6 numbered cards + photo/quote card right
 4. **What is coaching** — pill label + left card (explanation) + right column (dark card + "this is not" card)
 5. **Who it's for** — sticky left label + 5 audience cards right (Ready for change / Internationals / Experts / ADHD+ASD / Founders)
 6. **Testimonials** — placeholder until real ones exist
 7. **About** — headline + 2 cards left (I've been where you are / Now) + photo right
-8. **How it works** — 4 steps left + pro bono card right (or pricing card when paid)
+8. **How it works** — 4 steps left + format/terms card right (format, what's included, what's asked, terms)
 9. **Waitlist** — dark navy section, email capture
 10. **FAQ** — accordion, 7 questions
 11. **Application form** — 4 questions
@@ -94,29 +94,23 @@ This is not background info. It's the reason her positioning is credible. She ha
 
 ---
 
-## Pro bono vs paid — what changes
+## Money — current model
 
-When Varvara registers as Selbstständige, only these 6 things change:
+No prices on the site. Sessions are paid or on barter; what that means is agreed
+on the intro call, before the first session. Barter is deliberately open-ended
+("обсуждается индивидуально") — don't invent a fixed list of what's accepted.
 
-| Element | Pro bono | Paid |
-|---|---|---|
-| Nav CTA | APPLY FOR A SPOT | BOOK A CALL |
-| Hero CTA | APPLY FOR A PRO BONO SPOT | BOOK A FREE INTRO CALL |
-| Section 7 card | Pro bono card | Pricing card (€65/€250/€500) |
-| FAQ | Includes pro bono questions | Replaces with payment question |
-| Testimonials | Placeholder | Real ones |
-| Footer note | "Zero cost — for now" | Remove |
+Note for anyone writing copy: in Germany barter is not a way around registration.
+A Tauschgeschäft counts as revenue at market value (§3 Abs. 12 UStG), so paid and
+barter sit in exactly the same legal place. Keep this in mind before adding any
+copy that promises sessions in exchange for anything.
 
-Also add Impressum + Datenschutz pages when going paid (German legal requirement).
+## Pricing (not published)
 
----
-
-## Pricing (paid version)
-
-- 1 session: €65
-- 4 sessions: €250 (€62.50/session)
-- 8 sessions: €500 (€62.50/session)
-- 50 min sessions, online via Zoom, weekly or bi-weekly
+Earlier plan, kept for reference only — these numbers are NOT on the site and
+must not be added back without Varvara saying so:
+€65 for one session, €250 for four, €500 for eight.
+Sessions are 50 min, online via Google Meet, weekly or bi-weekly.
 
 ---
 
@@ -125,7 +119,7 @@ Also add Impressum + Datenschutz pages when going paid (German legal requirement
 **Headline:** COACHING FOR PEOPLE WHO DO IT THEIR OWN WAY
 **Sub-label (EB Garamond italic, cobalt):** with Varvara Sharova
 **Body:** Figuring out your own path is harder than following someone else's. Coaching is how you do it without losing your way.
-**CTA:** APPLY FOR A PRO BONO SPOT
+**CTA:** BOOK AN INTRO CALL
 
 ---
 
@@ -155,6 +149,12 @@ It rebuilds `ru/index.html`: swaps text, sets `lang="ru"`, the Russian title and
 description, points canonical at `/ru/`, flips the language switcher's active
 state, and rewrites relative asset paths to absolute (the Russian page is one
 level deep). It warns about translation keys with no matching markup.
+
+The two pages can differ in markup, not just text:
+- `data-omit-ru` — element exists on the English page only; the build drops it.
+- `data-ru-only` — element exists on the Russian page only; hidden on the English page
+  by CSS, and the build strips the attribute so it shows. RU-only styling is scoped
+  with `html[lang="ru"]` (see the "Russian page only" block in index.html's CSS).
 
 Both pages carry `hreflang` alternates so search engines index them separately.
 The apply button points at a different Google Form per language.
