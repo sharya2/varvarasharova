@@ -128,9 +128,18 @@ out = out.replace(
 // 5. Drop English-only elements
 out = dropOmitted(out);
 
+// 5b. Russian-only elements: show them, and load the hero avatar eagerly
+//     (it is lazy in index.html because it is hidden on the English page)
+out = out.replace(/\s+data-ru-only(?=[\s>])/g, '');
+out = out.replace(
+  '<img alt="" src="hero-cutout.webp" width="1080" height="1080" loading="lazy"',
+  '<img alt="" src="hero-cutout.webp" width="1080" height="1080"'
+);
+
 // 6. Relative asset paths — the Russian page lives one level deep
 for (const asset of [
   'favicon.svg', '1.jpg', '2.jpg', '3.jpg',
+  'life-leaves.jpg', 'life-tum.jpg', 'life-bike.jpg', 'life-cliffs.jpg', 'hero-cutout.webp',
   'impressum.html', 'datenschutz.html',
 ]) {
   out = out.replaceAll(`href="${asset}"`, `href="/${asset}"`);

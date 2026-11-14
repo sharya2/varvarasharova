@@ -277,12 +277,21 @@
 
   /* ══ MAINTENANCE SCREEN (temporary) ══════════════════════════
      Covers the whole site while the content is being rewritten.
-     To put the site back: delete this CSS block, the #rebuild-screen
-     markup after <body>, and the rebuild* keys in i18n-ru.json. */
-  body { overflow: hidden; }
+     Scoped to the presence of #rebuild-screen, so a page built without
+     that block renders normally and needs no separate stylesheet.
+     (Never write the omit-attribute name in this file outside a real tag:
+     build-ru.mjs finds it by plain string search and would delete whatever
+     element encloses the mention.)
+     To put a page back: drop the #rebuild-screen markup. To retire this
+     for good: delete this CSS block, the markup, and the rebuild* keys
+     in i18n-ru.json. */
+  body:has(#rebuild-screen) { overflow: hidden; }
   /* The site itself stays in the source but is not rendered, so nothing
      behind the screen is scrollable or reachable by keyboard. */
-  #intro, body > nav, body > main, body > footer { display: none !important; }
+  body:has(#rebuild-screen) #intro,
+  body:has(#rebuild-screen) > nav,
+  body:has(#rebuild-screen) > main,
+  body:has(#rebuild-screen) > footer { display: none !important; }
 
   #rebuild-screen {
     position: fixed; inset: 0; z-index: 200;
@@ -349,6 +358,96 @@
   }
   /* ══ end maintenance screen ═════════════════════════════════ */
 
+  /* ── "Own way" motion: path line, headline stagger, micro-motion ── */
+  /* Section headlines assemble word by word */
+  .hw {
+    display: inline-block; opacity: 0; transform: translateY(0.5em);
+    transition: opacity 550ms cubic-bezier(0.16,1,0.3,1),
+                transform 550ms cubic-bezier(0.16,1,0.3,1);
+    transition-delay: var(--wd, 0ms);
+  }
+  .hw-on .hw { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hw { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
+  /* ── Insight callout: the bulb goes on when it scrolls into view ── */
+  .insight-bulb { color: #2952A3; display: inline-flex; position: relative; }
+  .insight-bulb .bulb-rays { opacity: 0.35; transform-origin: 12px 12px; }
+  .insight.lit .insight-bulb .bulb-rays { animation: bulbRays 900ms cubic-bezier(0.16,1,0.3,1) 150ms both; }
+  .insight.lit .insight-bulb svg { animation: bulbGlow 900ms ease 150ms both; }
+  @keyframes bulbRays {
+    0%   { opacity: 0; transform: scale(0.55); }
+    60%  { opacity: 1; transform: scale(1.12); }
+    100% { opacity: 0.9; transform: scale(1); }
+  }
+  @keyframes bulbGlow {
+    0%   { filter: none; }
+    45%  { filter: drop-shadow(0 0 9px rgba(41,82,163,0.55)); }
+    100% { filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .insight.lit .insight-bulb .bulb-rays,
+    .insight.lit .insight-bulb svg { animation: none; }
+    .insight-bulb .bulb-rays { opacity: 0.9; }
+  }
+
+  /* ── "Free" badge on the intro call ── */
+  .free-badge {
+    display: inline-block; background: #2952A3; color: #FAFAF6;
+    border-radius: 9999px; padding: 0.25rem 0.7rem;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; white-space: nowrap;
+  }
+
+  /* ── Russian page only ──────────────────────────────────────
+     The English page keeps its current hero for now. Everything below is
+     either inside [data-ru-only] or scoped to html[lang="ru"]. */
+  [data-ru-only] { display: none !important; }
+
+  /* Hero without a big photo: text spans the page, lined up with the nav,
+     and a small round photo signs it next to "с Варварой Шаровой" */
+  html[lang="ru"] .hero-text {
+    width: 100%; max-width: 1280px; margin: 0 auto;
+    padding-left: 2rem; padding-right: 2rem;
+  }
+  html[lang="ru"] .hero-title { font-size: 42px; max-width: 15ch; }
+  @media (min-width: 640px)  { html[lang="ru"] .hero-title { font-size: 56px; } }
+  @media (min-width: 768px)  { html[lang="ru"] .hero-title { font-size: 72px; } }
+  @media (min-width: 1024px) { html[lang="ru"] .hero-title { font-size: 84px; } }
+  @media (min-width: 1280px) { html[lang="ru"] .hero-title { font-size: 96px; } }
+  html[lang="ru"] .hero-text .hero-body { max-width: 36rem; }
+
+  html[lang="ru"] .hero-label { display: flex; align-items: center; gap: 16px; }
+  .hero-avatar {
+    flex: none; width: 72px; height: 72px; border-radius: 50%;
+    overflow: hidden; background: #EDE9DF;
+  }
+  .hero-avatar img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;
+    transform: scale(1.25) translateY(8%);
+  }
+  @media (min-width: 768px) { .hero-avatar { width: 84px; height: 84px; } }
+  .hero-byline { display: block; }
+  .hero-role {
+    display: block; margin-top: 2px;
+    font: 700 11px/1.35 Lexend, sans-serif; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #5A5A4A;
+  }
+
+  /* CTA stays on one line on phones */
+  html[lang="ru"] .hero-cta a { white-space: nowrap; }
+  @media (max-width: 639px) {
+    html[lang="ru"] .hero-cta a { padding-left: 1.75rem; padding-right: 1.75rem; font-size: 15px; }
+  }
+
+  /* Photo collage centred while the about section is a single column */
+  @media (max-width: 1023px) { html[lang="ru"] #about .aspect-\[1\/1\.36\] { margin-left: auto; margin-right: auto; } }
+
+  /* Keep "/ 1 час" together instead of orphaning the unit on phones */
+  html[lang="ru"] #how h4 span { white-space: nowrap; }
+
   /* ── Responsive global fixes ── */
   @media (max-width: 640px) {
     .section-px { padding-left: 1.25rem; padding-right: 1.25rem; }
@@ -360,19 +459,7 @@
 
 <!-- ══ MAINTENANCE SCREEN (temporary) ══════════════════════════
      Delete this block + the #rebuild-screen CSS to put the site back. -->
-<div id="rebuild-screen">
-  <div class="rb-inner">
-    <span class="rb-pill" data-i18n="rebuildLabel">СКОРО ВЕРНЁМСЯ</span>
-    <h1 class="rb-title" data-i18n="rebuildTitle">ТЕХНИЧЕСКИЕ <em class="serif-italic">РАБОТЫ</em><span class="rb-caret" aria-hidden="true"></span></h1>
-    <p class="rb-sub serif-italic" data-i18n="rebuildSub">с Варварой Шаровой</p>
-    <p class="rb-body" data-i18n="rebuildBody">Сайту, как и всем нам, иногда нужны перемены.</p>
-    <div class="rb-actions">
-      <a class="rb-cta" href="https://t.me/tawtaw20"  target="_blank" rel="noopener noreferrer" data-i18n="rebuildCta" data-i18n-href="rebuildCtaHref">НАПИСАТЬ В TELEGRAM</a>
-      <a class="rb-lang" href="/"  data-i18n="rebuildLang" data-i18n-href="rebuildLangHref">In English</a>
-    </div>
-  </div>
-  <span class="rb-line" aria-hidden="true"></span>
-</div>
+
 <!-- ══ end maintenance screen ════════════════════════════════ -->
 
 <!-- Intro: swirling questions -->
@@ -397,9 +484,9 @@
     <a href="#" class="flex items-baseline gap-1 group">
       <span class="text-lg font-extrabold text-[#0F1F3D] tracking-tight leading-none">Varvara Sharova</span>
     </a>
-    <div class="hidden lg:flex items-center gap-6">
+    <div class="hidden lg:flex items-center gap-6 whitespace-nowrap">
+      <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#pain" data-i18n="navWho">Кому подойдёт</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#coaching" data-i18n="navCoaching">Что такое коучинг</a>
-      <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#who" data-i18n="navWho">Кому подойдёт</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#about" data-i18n="navAbout">Обо мне</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#how" data-i18n="navHow">Как это устроено</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#faq" data-i18n="navFaq">Вопросы</a>
@@ -414,8 +501,8 @@
     </button>
   </div>
   <div id="mobileMenu" class="hidden lg:hidden flex-col gap-0 border-t border-[#E5E3D8]">
+    <a href="#pain" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navWho">Кому подойдёт</a>
     <a href="#coaching" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navCoaching">Что такое коучинг</a>
-    <a href="#who" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navWho">Кому подойдёт</a>
     <a href="#about" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navAbout">Обо мне</a>
     <a href="#how" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navHow">Как это устроено</a>
     <a href="#faq" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navFaq">Вопросы</a>
@@ -427,100 +514,101 @@
 
 <!-- Hero -->
 <section class="relative min-h-[calc(100vh-68px)] flex flex-col md:flex-row items-stretch overflow-hidden">
-  <div class="w-full md:w-1/2 px-8 md:px-12 lg:px-16 py-12 md:py-16 flex flex-col justify-center">
+  <div class="hero-text w-full md:w-1/2 px-8 md:px-12 lg:px-16 xl:pl-[max(4rem,calc((100vw-1216px)/2))] py-12 md:py-16 flex flex-col justify-center">
     <h1 class="hero-title font-headline font-extrabold text-[#0F1F3D] text-5xl md:text-[66px] leading-[1.05] tracking-tighter mb-4" data-i18n="heroTitle">КОУЧИНГ ДЛЯ ТЕХ, КТО ИДЁТ <em class="serif-italic text-[#2952A3]">СВОИМ</em> ПУТЁМ</h1>
     <div class="mb-8 hero-label">
-      <span class="serif-italic text-2xl md:text-3xl text-[#2952A3] opacity-90 block" data-i18n="heroLabel">с Варварой Шаровой</span>
+      <span class="hero-avatar" aria-hidden="true"><img alt="" src="/hero-cutout.webp" width="1080" height="1080" decoding="async"></span>
+      <span class="hero-byline">
+        <span class="serif-italic text-2xl md:text-3xl text-[#2952A3] opacity-90 block" data-i18n="heroLabel">с Варварой Шаровой</span>
+        <small class="hero-role">коуч, практикующий по стандартам ICF</small>
+      </span>
     </div>
-    <p class="hero-body text-lg text-on-surface-variant max-w-lg mb-10 leading-relaxed" data-i18n="heroBody">По чужой дороге идти проще — она уже размечена. Свою приходится прокладывать. Коучинг — чтобы делать это не вслепую: регулярные встречи один на один о том, что перед вами сейчас.</p>
+    <p class="hero-body text-lg text-on-surface-variant max-w-lg mb-10 leading-relaxed" data-i18n="heroBody">Для тех, кто переехал, меняет сферу или давно живёт не свою жизнь. Разберёмся, чего хотите именно вы, и превратим это в шаги, которые вы правда сделаете.</p>
     <div class="hero-cta flex flex-wrap items-center gap-4">
-      <a href="#apply" class="bg-[#2952A3] text-[#FAFAF6] px-10 py-4 rounded-full font-semibold hover:bg-[#0F1F3D] transition-colors ambient-shadow" data-i18n="heroCta">ЗАПИСАТЬСЯ НА СЕССИЮ</a>
-    </div>
-  </div>
-  <div class="hero-photo w-full md:w-1/2 px-8 md:px-12 lg:px-16 py-12 md:py-16 flex items-center justify-center">
-    <div class="w-full md:w-5/6 aspect-square rounded-[20px] overflow-hidden ambient-shadow">
-      <img alt="Varvara Sharova" class="w-full h-full object-cover object-center" src="/1.jpg" width="1080" height="1080" fetchpriority="high" decoding="async">
+      <a href="#apply" class="bg-[#2952A3] text-[#FAFAF6] px-10 py-4 rounded-full font-semibold hover:bg-[#0F1F3D] transition-colors ambient-shadow" data-i18n="heroCta">ЗАПИСАТЬСЯ НА ЗНАКОМСТВО</a>
     </div>
   </div>
 </section>
 
-<!-- Pain Points -->
-<section id="pain" class="py-16 md:py-24 px-5 sm:px-8 max-w-7xl mx-auto">
-  <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-12" data-i18n="painH2">ЗВУЧИТ <em class="serif-italic text-[#2952A3]">ЗНАКОМО</em>?</h2>
-  <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr_1fr_280px] grid-rows-[1fr_1fr] gap-6">
-    <!-- Row 1 cards -->
-    <div class="reveal bg-white p-8 pt-10 pb-8 rounded-xl ambient-shadow flex flex-col">
-      <span class="text-4xl font-bold text-outline-variant mb-6 block opacity-30">01</span>
-      <p class="font-medium text-[#0F1F3D]" data-i18n="pain01">Вы знаете, что пора что-то менять. Знаете давно. И всё ещё на том же месте.</p>
-    </div>
-    <div class="reveal reveal-delay-1 bg-white p-8 pt-10 pb-8 rounded-xl ambient-shadow flex flex-col">
-      <span class="text-4xl font-bold text-outline-variant mb-6 block opacity-30">02</span>
-      <p class="font-medium text-[#0F1F3D]" data-i18n="pain02">Идеи есть, силы есть, намерения самые серьёзные. А ничего не сдвигается.</p>
-    </div>
-    <div class="reveal reveal-delay-2 bg-white p-8 pt-10 pb-8 rounded-xl ambient-shadow flex flex-col">
-      <span class="text-4xl font-bold text-outline-variant mb-6 block opacity-30">03</span>
-      <p class="font-medium text-[#0F1F3D]" data-i18n="pain03">Боитесь ошибиться с выбором — и в итоге не выбираете вообще ничего.</p>
-    </div>
-    <!-- Photo spans both rows -->
-    <div class="reveal from-right row-span-2 flex flex-col rounded-xl overflow-hidden hidden lg:flex">
-      <div class="flex-1 overflow-hidden">
-        <img alt="Varvara Sharova" class="w-full h-full object-cover object-top" src="/2.jpg" width="1080" height="1080" loading="lazy" decoding="async">
+<!-- Pain Points (also the "Who it's for" nav target) -->
+<section id="pain" class=" py-20 md:py-28 px-5 sm:px-8 scroll-mt-16">
+<div class="max-w-[1216px] mx-auto">
+  <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-10 md:mb-12" data-i18n="painH2">ЗВУЧИТ <em class="serif-italic text-[#2952A3]">ЗНАКОМО</em>?</h2>
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4 md:gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      <div class="reveal bg-white rounded-[20px] ambient-shadow p-6 sm:p-7 flex flex-col gap-3 sm:gap-5 sm:min-h-[170px]">
+        <span class="text-sm font-bold text-[#2952A3]/50 tracking-widest">01</span>
+        <p class="text-base md:text-lg font-semibold text-[#0F1F3D] leading-snug" data-i18n="pain01">Давно пора что-то менять, а вы всё на том же месте?</p>
       </div>
-      <div class="bg-[#0F1F3D] px-7 py-6 shrink-0">
-        <p class="serif-italic text-[#FAFAF6] text-lg leading-snug mb-5" data-i18n="painQuote">"Узнали себя? Давайте поговорим. Я здесь как раз для этого."</p>
-        <a href="#apply" class="inline-block bg-[#FAFAF6] text-[#0F1F3D] px-6 py-3 rounded-full text-xs font-bold tracking-widest hover:bg-[#2952A3] hover:text-white transition-colors" data-i18n="navCta">ЗАПИСАТЬСЯ</a>
+      <div class="reveal reveal-delay-1 bg-white rounded-[20px] ambient-shadow p-6 sm:p-7 flex flex-col gap-3 sm:gap-5 sm:min-h-[170px]">
+        <span class="text-sm font-bold text-[#2952A3]/50 tracking-widest">02</span>
+        <p class="text-base md:text-lg font-semibold text-[#0F1F3D] leading-snug" data-i18n="pain02">Идеи, силы и намерения есть, а изменений нет?</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-white rounded-[20px] ambient-shadow p-6 sm:p-7 flex flex-col gap-3 sm:gap-5 sm:min-h-[170px]">
+        <span class="text-sm font-bold text-[#2952A3]/50 tracking-widest">03</span>
+        <p class="text-base md:text-lg font-semibold text-[#0F1F3D] leading-snug" data-i18n="pain03">Боитесь ошибиться с выбором и в итоге не выбираете ничего?</p>
+      </div>
+      <div class="reveal bg-white rounded-[20px] ambient-shadow p-6 sm:p-7 flex flex-col gap-3 sm:gap-5 sm:min-h-[170px]">
+        <span class="text-sm font-bold text-[#2952A3]/50 tracking-widest">04</span>
+        <p class="text-base md:text-lg font-semibold text-[#0F1F3D] leading-snug" data-i18n="pain04">Переехали, а опыт будто остался в прежней стране?</p>
+      </div>
+      <div class="reveal reveal-delay-1 bg-white rounded-[20px] ambient-shadow p-6 sm:p-7 flex flex-col gap-3 sm:gap-5 sm:min-h-[170px]">
+        <span class="text-sm font-bold text-[#2952A3]/50 tracking-widest">05</span>
+        <p class="text-base md:text-lg font-semibold text-[#0F1F3D] leading-snug" data-i18n="pain05">Хотите сменить сферу, но нет понятного плана?</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-white rounded-[20px] ambient-shadow p-6 sm:p-7 flex flex-col gap-3 sm:gap-5 sm:min-h-[170px]">
+        <span class="text-sm font-bold text-[#2952A3]/50 tracking-widest">06</span>
+        <p class="text-base md:text-lg font-semibold text-[#0F1F3D] leading-snug" data-i18n="pain06">Со стороны всё хорошо, а радости нет?</p>
       </div>
     </div>
-    <!-- Row 2 cards -->
-    <div class="reveal bg-white p-8 pt-10 pb-8 rounded-xl ambient-shadow flex flex-col">
-      <span class="text-4xl font-bold text-outline-variant mb-6 block opacity-30">04</span>
-      <p class="font-medium text-[#0F1F3D]" data-i18n="pain04">Вокруг нет никого, кто правда понимает, что с вами сейчас происходит.</p>
-    </div>
-    <div class="reveal reveal-delay-1 bg-white p-8 pt-10 pb-8 rounded-xl ambient-shadow flex flex-col">
-      <span class="text-4xl font-bold text-outline-variant mb-6 block opacity-30">05</span>
-      <p class="font-medium text-[#0F1F3D]" data-i18n="pain05">Вы знаете, куда хотите прийти. Не знаете только — как.</p>
-    </div>
-    <div class="reveal reveal-delay-2 bg-[#0F1F3D] p-8 pt-10 pb-8 rounded-xl flex flex-col">
-      <span class="text-4xl font-bold text-white/20 mb-6 block">06</span>
-      <p class="font-medium text-white" data-i18n="pain06">Вы так давно ничего не решаете, что это уже стало образом жизни.</p>
-    </div>
-    <!-- Mobile photo (shown only on small screens) -->
-    <div class="reveal lg:hidden flex flex-col rounded-xl overflow-hidden">
-      <div class="aspect-[4/5] overflow-hidden">
-        <img alt="Varvara Sharova" class="w-full h-full object-cover object-top" src="/2.jpg" width="1080" height="1080" loading="lazy" decoding="async">
+    <div class="reveal from-right bg-[#0F1F3D] rounded-[20px] p-8 flex flex-col justify-between gap-8">
+      <div>
+        <img alt="Varvara Sharova" class="w-32 h-32 rounded-full object-cover mb-6" src="/2.jpg" width="1080" height="1080" loading="lazy" decoding="async">
+        <p class="serif-italic text-[#FAFAF6] text-2xl leading-snug" data-i18n="painQuote">Тогда жду вас к себе на коучинг.</p>
       </div>
-      <div class="bg-[#0F1F3D] px-7 py-6">
-        <p class="serif-italic text-[#FAFAF6] text-lg leading-snug mb-5" data-i18n="painQuote">"Узнали себя? Давайте поговорим. Я здесь как раз для этого."</p>
-        <a href="#apply" class="inline-block bg-[#FAFAF6] text-[#0F1F3D] px-6 py-3 rounded-full text-xs font-bold tracking-widest hover:bg-[#2952A3] hover:text-white transition-colors" data-i18n="navCta">ЗАПИСАТЬСЯ</a>
+      <div>
+        <p class="text-sm text-[#FAFAF6]/60 leading-relaxed mb-5" data-i18n="painCtaNote">Первый созвон бесплатный. Посмотрим, подходим ли мы друг другу.</p>
+        <a href="#apply" class="inline-block bg-[#FAFAF6] text-[#0F1F3D] px-7 py-3.5 rounded-full text-xs font-bold tracking-widest hover:bg-[#2952A3] hover:text-white transition-colors" data-i18n="navCta">ЗАПИСАТЬСЯ</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- What you get -->
+<section id="results" class="bg-[#0F1F3D] py-20 md:py-28 px-5 sm:px-8">
+  <div class="max-w-[1216px] mx-auto">
+    <h2 class="reveal text-3xl md:text-4xl font-bold text-[#FAFAF6] mb-12" data-i18n="resultsH2">ЧТО ВЫ <em class="serif-italic text-[#B8CAEA]">ПОЛУЧИТЕ</em>?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="reveal bg-white/[0.07] p-8 rounded-xl flex flex-col">
+        <span class="text-4xl font-bold text-white/20 mb-5 block">01</span>
+        <h3 class="font-bold text-white text-2xl leading-tight mb-3" data-i18n="results1H">Ясность</h3>
+        <p class="text-white/70" data-i18n="results1P">Чего хотите вы, а не чего от вас ждут.</p>
+      </div>
+      <div class="reveal reveal-delay-1 bg-white/[0.07] p-8 rounded-xl flex flex-col">
+        <span class="text-4xl font-bold text-white/20 mb-5 block">02</span>
+        <h3 class="font-bold text-white text-2xl leading-tight mb-3" data-i18n="results2H">Направление</h3>
+        <p class="text-white/70" data-i18n="results2P">Одно выбранное вместо десяти вариантов в голове.</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-white/[0.07] p-8 rounded-xl flex flex-col">
+        <span class="text-4xl font-bold text-white/20 mb-5 block">03</span>
+        <h3 class="font-bold text-white text-2xl leading-tight mb-3" data-i18n="results3H">Шаги и привычку их делать</h3>
+        <p class="text-white/70" data-i18n="results3P">Не план в заметках, а то, что уже сдвинулось с места.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- What is Coaching? -->
-<section id="coaching" class="bg-surface-container-low py-16 md:py-24 px-5 sm:px-8">
-  <div class="max-w-7xl mx-auto">
-    <div class="mb-12 reveal">
-      <span class="bg-[#0F1F3D] text-[#FAFAF6] px-6 py-2 rounded-full text-sm font-semibold tracking-wide" data-i18n="coachingBadge">ЧТО ТАКОЕ КОУЧИНГ?</span>
-    </div>
+<section id="coaching" class=" py-20 md:py-28 px-5 sm:px-8">
+  <div class="max-w-[1216px] mx-auto">
+    <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-12" data-i18n="coachingBadge">ЧТО ТАКОЕ КОУЧИНГ?</h2>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div class="reveal bg-white rounded-xl p-10 ambient-shadow flex flex-col justify-between">
         <div>
-          <h3 class="text-2xl font-bold text-[#0F1F3D] mb-6" data-i18n="coachingH3">Не терапия. Не советы. И не наставник, который лучше знает, как вам жить.</h3>
-          <p class="text-on-surface-variant leading-relaxed mb-6" data-i18n="coachingP1">Коучинг — это разговор, у которого есть структура. Вы приходите с тем, что вас правда занимает: решение, которое никак не даётся, привычка, которая мешает, цель, до которой никак не дойти. Дальше разбираемся вместе. Готовых ответов у меня нет. Есть вопросы, которые помогают их найти.</p>
-          <p class="text-on-surface-variant leading-relaxed mb-8" data-i18n="coachingP2">С другом вы просто поговорите, и он покивает. Здесь иначе: есть цель, есть структура и есть действия, которые вы берёте на себя. Следующую встречу начинаем с того, что из этого вышло.</p>
-          <div class="mb-8">
-            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="coachingBringLabel">С чем приходят:</p>
-            <ul class="space-y-2 text-sm text-on-surface-variant">
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="coachingBring1">"Остаться там, где нормально, или рискнуть?"</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="coachingBring2">"Много лет в одной профессии. Уходить страшно, оставаться тошно."</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="coachingBring3">"Всё вроде хорошо, а ощущение, что живу не свою жизнь."</span></li>
-            </ul>
-          </div>
-          <p class="font-semibold text-[#0F1F3D] leading-relaxed mb-8" data-i18n="coachingBold">С каждой встречи вы уходите с ясной головой, конкретным шагом и планом, в который сами верите.</p>
-        </div>
-        <div class="bg-[#2952A3]/5 p-8 rounded-lg">
-          <p class="serif-italic text-xl text-[#2952A3] leading-snug" data-i18n="coachingQuote">"Работает, когда вы правда готовы действовать."</p>
+          <h3 class="text-2xl font-bold text-[#0F1F3D] mb-6" data-i18n="coachingH3">Разговор один на один, у которого есть цель и структура.</h3>
+          <p class="text-on-surface-variant leading-relaxed mb-6" data-i18n="coachingP1">Раз в неделю мы созваниваемся на 50 минут. Вы приходите с тем, что не можете решить самостоятельно, и мы разбираем это вместе. У меня нет готовых ответов, но есть вопросы, которые помогают вам найти свой путь.</p>
+          <p class="text-on-surface-variant leading-relaxed" data-i18n="coachingP2">Друг выслушает и покивает. Здесь у вас цель, у меня структура, а действия вы берёте на себя.</p>
         </div>
       </div>
       <div class="reveal reveal-delay-2 flex flex-col gap-8">
@@ -529,117 +617,112 @@
           <ul class="space-y-4">
             <li class="flex items-start gap-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#82a7fd" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-              <span data-i18n="coachingDo1">Докапываемся до того, что происходит на самом деле, а не до того, что лежит на поверхности</span>
+              <span data-i18n="coachingDo1">Ищем, что происходит на самом деле и что держит вас на месте</span>
             </li>
             <li class="flex items-start gap-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#82a7fd" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-              <span data-i18n="coachingDo2">Разбираемся, что именно держит вас на месте</span>
+              <span data-i18n="coachingDo2">Выстраиваем ваш путь</span>
             </li>
             <li class="flex items-start gap-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#82a7fd" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-              <span data-i18n="coachingDo3">Собираем систему под себя, а не под то, как «правильно»</span>
+              <span data-i18n="coachingDo3">Разбиваем его на шаги, которые вы правда сделаете</span>
             </li>
           </ul>
         </div>
-        <div class="bg-white rounded-xl p-10 ambient-shadow border-l-8 border-red-800">
-          <h3 class="text-lg font-bold text-[#0F1F3D] mb-2 uppercase tracking-tight" data-i18n="coachingNotH3">ЭТО НЕ</h3>
-          <p class="text-on-surface-variant text-sm italic" data-i18n="coachingNotP">Терапия, медицинская помощь, работа с кризисом, «волшебная таблетка» успеха без усилий.</p>
+        <div class="bg-white rounded-xl p-8 ambient-shadow border-l-8 border-[#C5C6CE]">
+          <p class="text-[#0F1F3D] font-medium" data-i18n="coachingNotP">Это не терапия и не советы: я не знаю лучше вас, как вам жить.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Who It's For -->
-<section id="who" class="py-16 md:py-24 px-5 sm:px-8 max-w-7xl mx-auto flex flex-col lg:flex-row gap-10 lg:gap-16">
-  <div class="lg:w-1/3 lg:sticky lg:top-32 self-start">
-    <h2 class="reveal text-5xl font-bold text-[#0F1F3D] mb-4" data-i18n="whoH2">Кому<br/>подойдёт.</h2>
-    <p class="reveal reveal-delay-1 serif-italic text-[#2952A3] text-xl" data-i18n="whoSub">Тем, кто думает, делает и не сидит на месте.</p>
-  </div>
-  <div class="lg:w-2/3">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="reveal bg-white p-8 rounded-xl ambient-shadow hover:ring-2 hover:ring-[#2952A3]/20 transition-all">
-        <h4 class="text-sm font-bold text-[#0F1F3D] mb-4 tracking-widest uppercase" data-i18n="whoCard1H4">ГОТОВЫ К ПЕРЕМЕНАМ</h4>
-        <ul class="text-sm text-on-surface-variant space-y-3">
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span data-i18n="whoCard1Li1">Внутри вы уже решились. Осталось начать</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span data-i18n="whoCard1Li2">Вы собираетесь уйти, сменить профессию или начать своё — и хотите сделать это с опорой, а не наугад</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span data-i18n="whoCard1Li3">Вас не надо уговаривать. Надо помочь разложить всё по шагам</span></li>
-        </ul>
-      </div>
-      <div class="reveal reveal-delay-1 bg-white p-8 rounded-xl ambient-shadow hover:ring-2 hover:ring-[#2952A3]/20 transition-all">
-        <h4 class="text-sm font-bold text-[#0F1F3D] mb-4 tracking-widest uppercase" data-i18n="whoCard2H4">КОГДА ЖИЛОСЬ ДЛЯ ДРУГИХ</h4>
-        <ul class="text-sm text-on-surface-variant space-y-3">
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span data-i18n="whoCard2Li1">Дела, семья, работа — всё держится на вас, и на себя уже не остаётся</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span data-i18n="whoCard2Li2">Вы привыкли решать чужие задачи, а свои откладывали на потом</span></li>
-          <li class="flex gap-2"><span class="text-[#2952A3]">•</span><span data-i18n="whoCard2Li3">Менять что-то сейчас кажется поздно — и это единственное, что останавливает</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Testimonials -->
 <!-- About -->
-<section id="about" class="py-16 md:py-24 bg-white/50 border-y border-[#E5E3D8]/40">
+<section id="about" class="py-20 md:py-28">
   <div class="max-w-7xl mx-auto px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-      <div class="lg:col-span-5 space-y-8">
+      <div class="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
         <div class="space-y-4">
-          <h2 class="text-4xl md:text-5xl font-bold text-[#0F1F3D] tracking-tight leading-none" data-i18n="aboutH2">Я — ВАРВАРА ШАРОВА<br/><span class="text-[#2952A3]">КОУЧ, ПРАКТИКУЮЩИЙ ПО СТАНДАРТАМ ICF</span></h2>
+          <h2 class="text-4xl md:text-5xl font-bold text-[#0F1F3D] tracking-tight leading-none" data-i18n="aboutH2">Я ВАРВАРА ШАРОВА<span class="block mt-4 text-sm md:text-base font-bold tracking-widest text-[#2952A3] leading-snug">КОУЧ, ПРАКТИКУЮЩИЙ ПО СТАНДАРТАМ ICF</span></h2>
         </div>
-        <div class="relative group max-w-[280px]">
-          <div class="overflow-hidden rounded-[20px] aspect-[4/5] ambient-shadow">
-            <img alt="Varvara Sharova" class="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-105" src="/3.jpg" width="1080" height="1080" loading="lazy" decoding="async">
-          </div>
-          <div class="mt-4">
-            <span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold" data-i18n="aboutCaption"></span>
-          </div>
+        <div class="relative w-full max-w-[440px] aspect-[1/1.36] mt-4">
+          <div class="absolute bg-white p-2 pb-7 rounded-[6px] shadow-[0_10px_30px_-10px_rgba(15,31,61,0.35)] transition-transform duration-300 hover:rotate-0 hover:scale-105 hover:z-10 w-[52%] left-0 top-[1%] -rotate-[5deg]"><img alt="" class="w-full aspect-[4/5] object-cover rounded-[3px]" src="/life-cliffs.jpg" width="800" height="1000" loading="lazy" decoding="async"></div>
+          <div class="absolute bg-white p-2 pb-7 rounded-[6px] shadow-[0_10px_30px_-10px_rgba(15,31,61,0.35)] transition-transform duration-300 hover:rotate-0 hover:scale-105 hover:z-10 w-[48%] right-0 top-[4%] rotate-[4deg]"><img alt="" class="w-full aspect-[4/5] object-cover rounded-[3px]" src="/life-tum.jpg" width="800" height="1000" loading="lazy" decoding="async"></div>
+          <div class="absolute bg-white p-2 pb-7 rounded-[6px] shadow-[0_10px_30px_-10px_rgba(15,31,61,0.35)] transition-transform duration-300 hover:rotate-0 hover:scale-105 hover:z-10 w-[48%] left-[2%] bottom-[2%] rotate-[3deg]"><img alt="" class="w-full aspect-[4/5] object-cover rounded-[3px]" src="/life-bike.jpg" width="800" height="1000" loading="lazy" decoding="async"></div>
+          <div class="absolute bg-white p-2 pb-7 rounded-[6px] shadow-[0_10px_30px_-10px_rgba(15,31,61,0.35)] transition-transform duration-300 hover:rotate-0 hover:scale-105 hover:z-10 w-[50%] right-[2%] bottom-0 -rotate-[3deg] z-[1]"><img alt="" class="w-full aspect-[4/5] object-cover rounded-[3px]" src="/life-leaves.jpg" width="800" height="1000" loading="lazy" decoding="async"></div>
         </div>
       </div>
       <div class="lg:col-span-7 space-y-8">
         <div class="bg-white rounded-xl p-8 ambient-shadow space-y-4">
-          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutWhyH3">Почему коучинг.</h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="aboutWhy1">Мне нравится слушать людей — их истории, переживания, то, что их по-настоящему волнует. У меня аналитический склад ума, но я умею и чувствовать.</p>
-          <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="aboutWhy2">Мне самой довольно легко даётся ставить цели и находить к ним путь. Хочу делиться этим — не готовыми ответами, а вопросами, которые помогают увидеть свой собственный путь.</p>
-          <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="aboutWhy3">Я убеждена: система, в которой мы живём, загоняет нас в рамки, которые подходят далеко не всем. И чтобы быть по-настоящему счастливым, важно в первую очередь выйти из этих рамок и разрешить себе быть собой — заявить право на свою себякость.</p>
-          <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="aboutWhy4">Коучинг для меня — именно об этом. Не про советы и не про «делай как я», а про то, чтобы помочь вам услышать себя и найти свою дорогу.</p>
+          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutWhyH3">Почему я.</h3>
+          <ul class="space-y-3 text-sm text-on-surface-variant">
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutWhy1">Слушаю внимательно и слышу, что вас на самом деле волнует.</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutWhy2">Аналитический склад ума: помогаю ставить цели и находить к ним путь.</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutWhy3">Сама не раз шла своим путём: переезд в 16, смена сферы, языки с нуля.</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutWhy4">Верю, что сначала надо разрешить себе быть собой, а не подстраиваться под чужие рамки.</span></li>
+          </ul>
         </div>
         <div class="bg-surface-container-high/40 rounded-xl p-8 space-y-4">
           <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutPathH3">Мой путь.</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath1">В 16 уехала из России одна по обмену — год в Германии, в немецкой семье. Языки выучила там</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath2">Окончила Лицей НИУ ВШЭ в Москве, гуманитарное направление. Про IT тогда даже не думала</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath3">Пять лет назад перебралась в Германию насовсем. Позже — обмен в Цюрихском университете, третья страна</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath4">И всё-таки ушла в бизнес и технологии. Сама от себя не ожидала</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath1">В 16 уехала одна по обмену в Германию. Там, в немецкой семье, выучила языки.</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath2">После гуманитарного Лицея ВШЭ ушла в бизнес и технологии. Сама не ожидала.</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath3">Пять лет назад переехала в Германию насовсем, потом был обмен в Цюрихе.</span></li>
           </ul>
         </div>
         <div class="bg-white rounded-xl p-8 ambient-shadow space-y-4">
           <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutNowH3">Сейчас:</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow1">Учусь на коуча по программе с аккредитацией Level 2 от ICF (International Coaching Federation — главная международная организация коучей)</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow2">Выпускница TUM — по рейтингу QS лучшего университета в Евросоюзе</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow3">Работаю в SAP по программе STAR. И работа мне правда нравится</span></li>
-            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow4">Живу в Мюнхене, езжу везде на велосипеде, рядом друзья и близкие, которые меня ценят</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow1">TUM: бакалавриат Management and Technology окончен, сейчас магистратура.</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow3">Работаю в SAP со стартапами. Обожаю свою работу :)</span></li>
+            <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow4">Живу в Мюнхене, катаюсь на велосипеде, рядом друзья и близкие.</span></li>
           </ul>
-          <p class="serif-italic text-[#2952A3] text-lg pt-2" data-i18n="aboutNowQuote">Дорога сюда была разной. Свою жизнь я люблю.</p>
+          <p class="serif-italic text-[#2952A3] text-lg pt-2" data-i18n="aboutNowQuote">Дорога была ветвистой, но я люблю свою жизнь.</p>
+        </div>
+        <div>
+          <a href="#apply" class="inline-block bg-[#0F1F3D] text-white px-6 py-3 rounded-full text-xs font-bold tracking-widest hover:bg-[#2952A3] transition-colors" data-i18n="navCta">ЗАПИСАТЬСЯ</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- Testimonials (hidden until there are real ones: 2–3 short quotes from
+     certification practice clients, shared with their permission, first name
+     only. Fill in the t* keys here and in i18n-ru.json, then remove "hidden".) -->
+<section id="testimonials" class="hidden py-20 md:py-28 px-5 sm:px-8">
+  <div class="max-w-[1216px] mx-auto">
+    <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-12" data-i18n="testimonialsH2">ОТЗЫВЫ</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <figure class="reveal bg-white p-8 rounded-xl ambient-shadow flex flex-col justify-between gap-6">
+        <blockquote class="text-[#0F1F3D] leading-relaxed" data-i18n="t1Quote">[Отзыв]</blockquote>
+        <figcaption class="text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t1Name">[Имя]</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-1 bg-white p-8 rounded-xl ambient-shadow flex flex-col justify-between gap-6">
+        <blockquote class="text-[#0F1F3D] leading-relaxed" data-i18n="t2Quote">[Отзыв]</blockquote>
+        <figcaption class="text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t2Name">[Имя]</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-2 bg-white p-8 rounded-xl ambient-shadow flex flex-col justify-between gap-6">
+        <blockquote class="text-[#0F1F3D] leading-relaxed" data-i18n="t3Quote">[Отзыв]</blockquote>
+        <figcaption class="text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t3Name">[Имя]</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- How It Works -->
-<section id="how" class="bg-surface-container-low py-16 md:py-24 px-5 sm:px-8">
-  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16">
+<section id="how" class=" py-20 md:py-28 px-5 sm:px-8">
+  <div class="max-w-[1216px] mx-auto flex flex-col lg:flex-row gap-16">
     <div class="lg:w-1/2">
-      <div class="mb-10">
-        <span class="bg-[#0F1F3D] text-[#FAFAF6] px-6 py-2 rounded-full text-sm font-semibold tracking-wide" data-i18n="howBadge">КАК ЭТО УСТРОЕНО?</span>
-      </div>
+      <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-12" data-i18n="howBadge">КАК ЭТО УСТРОЕНО</h2>
       <div class="space-y-10">
         <div class="flex gap-6">
           <span class="text-4xl font-bold text-[#2952A3]/20 shrink-0 w-12">01</span>
           <div>
-            <h4 class="font-bold text-[#0F1F3D] text-lg mb-1" data-i18n="howStep1H4">ЗНАКОМСТВО <span class="text-on-surface-variant font-normal text-sm">/ 15–20 мин</span></h4>
+            <div class="flex items-center gap-3 mb-1 flex-wrap">
+              <h4 class="font-bold text-[#0F1F3D] text-lg" data-i18n="howStep1H4">ЗНАКОМСТВО <span class="text-on-surface-variant font-normal text-sm">/ 15–20 мин</span></h4>
+              <span class="free-badge" data-i18n="howFreeBadge">БЕСПЛАТНО</span>
+            </div>
             <p class="text-on-surface-variant" data-i18n="howStep1P">Созваниваемся, вы рассказываете, что происходит, и мы смотрим, подходим ли друг другу.</p>
           </div>
         </div>
@@ -654,60 +737,57 @@
           <span class="text-4xl font-bold text-[#2952A3]/20 shrink-0 w-12">03</span>
           <div>
             <h4 class="font-bold text-[#0F1F3D] text-lg mb-1" data-i18n="howStep3H4">РЕГУЛЯРНЫЕ СЕССИИ <span class="text-on-surface-variant font-normal text-sm">/ 50 мин</span></h4>
-            <p class="text-on-surface-variant" data-i18n="howStep3P">Каждая встреча — конкретный шаг к цели.</p>
+            <p class="text-on-surface-variant" data-i18n="howStep3P">Работаем с тем, что вы принесли. Уходите со следующим шагом.</p>
           </div>
         </div>
         <div class="flex gap-6">
-          <span class="text-4xl font-bold text-[#2952A3]/20 shrink-0 w-12">↗</span>
-          <div>
-            <h4 class="font-bold text-[#0F1F3D] text-lg mb-1" data-i18n="howBetweenH4">МЕЖДУ СЕССИЯМИ</h4>
-            <p class="text-on-surface-variant" data-i18n="howBetweenP">Вы пробуете, ошибаетесь, замечаете, что сработало, — и приносите это на следующую встречу.</p>
+          <span class="shrink-0 w-12" aria-hidden="true"></span>
+          <div class="border-l-2 border-[#2952A3]/25 pl-5 -mt-4">
+            <h4 class="font-bold text-[#0F1F3D] text-sm tracking-wide uppercase mb-1" data-i18n="howBetweenH4">МЕЖДУ СЕССИЯМИ</h4>
+            <p class="text-sm text-on-surface-variant" data-i18n="howBetweenP">Вы пробуете, ошибаетесь, замечаете, что сработало. И приносите это на следующую сессию.</p>
           </div>
         </div>
         <div class="flex gap-6">
           <span class="text-4xl font-bold text-[#2952A3]/20 shrink-0 w-12">04</span>
           <div>
             <h4 class="font-bold text-[#0F1F3D] text-lg mb-1" data-i18n="howStep4H4">ЗАВЕРШАЮЩАЯ СЕССИЯ <span class="text-on-surface-variant font-normal text-sm">/ 30 мин</span></h4>
-            <p class="text-on-surface-variant" data-i18n="howStep4P">Возвращаемся к точке, с которой начали, называем, что изменилось, и заканчиваем по-человечески, а не просто перестаём созваниваться.</p>
+            <p class="text-on-surface-variant" data-i18n="howStep4P">Возвращаемся к точке старта, называем, что изменилось, и заканчиваем по-человечески.</p>
           </div>
         </div>
       </div>
     </div>
     <div class="lg:w-1/2">
       <div class="bg-white rounded-xl p-10 ambient-shadow border-t-4 border-[#2952A3]">
-        <p class="text-xs font-bold text-[#2952A3] tracking-widest uppercase mb-2" data-i18n="proWelcome">оплата</p>
-        <h3 class="text-2xl font-bold text-[#0F1F3D] mb-2" data-i18n="proH3">СКОЛЬКО СЧИТАЕТЕ НУЖНЫМ</h3>
-        <p class="text-sm text-on-surface-variant serif-italic mb-8" data-i18n="proSub">Обычно 1000–2000 ₽ за встречу · 50 минут · Онлайн в Google Meet · Раз в неделю или раз в две недели</p>
+        <p class="text-xs font-bold text-[#2952A3] tracking-widest uppercase mb-2" data-i18n="proWelcome">формат</p>
+        <h3 class="text-2xl font-bold text-[#0F1F3D] mb-2" data-i18n="proH3">ИНДИВИДУАЛЬНЫЕ СЕССИИ</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed mb-8" data-i18n="proSub">Онлайн в Google Meet · раз в неделю или в две · конфиденциально, в рамках Кодекса этики ICF</p>
         <div class="space-y-5 mb-8">
-          <div>
-            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proPracticeLabel">Что входит:</p>
-            <ul class="space-y-2 text-sm text-on-surface-variant">
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proPractice1">Индивидуальная работа один на один, 50 минут</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proPractice2">Конфиденциально, в рамках Кодекса этики ICF</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proPractice3">Между встречами — то, что вы пробуете и приносите на следующую</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proPractice4">Можно взять одну сессию, можно работать серией</span></li>
-            </ul>
-          </div>
           <div>
             <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proAskLabel">Что нужно от вас:</p>
             <ul class="space-y-2 text-sm text-on-surface-variant">
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proAsk1">Приходить. Быть честными — в первую очередь с собой.</span></li>
-              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proAsk2">Делать между встречами то, о чём договорились.</span></li>
+              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proAsk1">Приходить. И быть честными, в первую очередь с собой.</span></li>
+              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proAsk2">Делать между сессиями то, о чём договорились.</span></li>
+              <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proAsk3">Быть готовыми действовать: без этого коучинг не работает.</span></li>
             </ul>
           </div>
+          <div>
+            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proPayLabel">Оплата:</p>
+            <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="proPay">Сессии идут за донат: после сессии вы платите столько, сколько считаете справедливым.</p>
+            <p class="text-sm text-on-surface-variant leading-relaxed mt-3" data-i18n="proPayWhy">Я учусь по программе с аккредитацией ICF и набираю практику, поэтому беру немного людей, чтобы на каждого хватало внимания.</p>
+          </div>
         </div>
-        <a href="#apply" class="block w-full bg-[#0F1F3D] text-white py-4 rounded-full font-bold text-sm text-center hover:bg-[#2952A3] transition-colors" data-i18n="heroCta">ЗАПИСАТЬСЯ НА СЕССИЮ</a>
-        <p class="text-center mt-4 text-xs text-on-surface-variant" data-i18n="proFooterNote">Отвечаю в течение 4 рабочих дней и предлагаю время для знакомства.</p>
+        <a href="#apply" class="block w-full bg-[#0F1F3D] text-white py-4 rounded-full font-bold text-sm text-center hover:bg-[#2952A3] transition-colors" data-i18n="heroCta">ЗАПИСАТЬСЯ НА ЗНАКОМСТВО</a>
+        <p class="text-center mt-4 text-xs text-on-surface-variant" data-i18n="proFooterNote">Знакомство бесплатное. Отвечаю в течение 4 рабочих дней.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Waitlist (hidden; remove "hidden" class to show when spots are full) -->
-<section id="waitlist" class="hidden py-16 md:py-24 px-5 sm:px-8 bg-[#0F1F3D] text-white">
+<section id="waitlist" class="hidden py-20 md:py-28 px-5 sm:px-8 bg-[#0F1F3D] text-white">
   <div class="max-w-2xl mx-auto text-center">
     <h2 class="reveal text-4xl md:text-5xl font-bold mb-4" data-i18n="waitlistH2">ЛИСТ ОЖИДАНИЯ</h2>
-    <p class="reveal reveal-delay-1 text-white/70 text-lg mb-10" data-i18n="waitlistP">Мест немного. Оставьте почту — напишу, когда освободится время.</p>
+    <p class="reveal reveal-delay-1 text-white/70 text-lg mb-10" data-i18n="waitlistP">Оставьте почту, и я напишу, когда освободится время.</p>
     <form class="reveal reveal-delay-2 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleWaitlist(event)">
       <input type="email" required placeholder="Ваша почта"  class="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#82a7fd] text-sm" data-i18n-placeholder="waitlistPlaceholder">
       <button type="submit" class="bg-white text-[#0F1F3D] px-8 py-3 rounded-full font-bold text-sm hover:bg-[#2952A3] hover:text-white transition-colors shrink-0" data-i18n="waitlistBtn">ЗАПИСАТЬСЯ</button>
@@ -718,91 +798,104 @@
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="py-16 md:py-24 px-5 sm:px-8 max-w-7xl mx-auto flex flex-col lg:flex-row gap-10 lg:gap-16">
+<section id="faq" class="py-20 md:py-28 px-5 sm:px-8">
+<div class="max-w-[1216px] mx-auto flex flex-col lg:flex-row gap-10 lg:gap-16">
   <div class="lg:w-1/3 reveal">
-    <h2 class="text-[56px] sm:text-[80px] lg:text-[96px] font-black text-[#0F1F3D]/10 leading-none select-none">FAQ</h2>
+    <h2 class="text-3xl md:text-4xl font-bold text-[#0F1F3D]" data-i18n="faqH2">ЧАСТЫЕ ВОПРОСЫ</h2>
     <p class="mt-4 text-on-surface-variant max-w-[240px] text-sm leading-relaxed" data-i18n="faqSub">Всё, что стоит знать до начала.</p>
   </div>
   <div class="lg:w-2/3 space-y-3">
 
     <div class="accordion-item reveal reveal-delay-1 bg-white rounded-xl ambient-shadow" data-open="false">
       <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-1">
-        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ1">Кому коучинг НЕ подойдёт?</span>
+        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ1">Сколько это стоит?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </button>
       <div class="accordion-body" id="faq-panel-1" role="region"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA1">Коучинг не подойдёт, если вы сейчас в остром состоянии — тут нужен психотерапевт, а не коуч. И не сработает, если вы ждёте, что вам скажут, как правильно. Коучинг работает там, где есть готовность взять ответственность и что-то делать.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA1">Фиксированной цены нет. Сессии идут за донат: вы платите столько, сколько считаете справедливым, после сессии. Способ перевода обсудим при записи. Бывает и бартер. Если сейчас платить не можете, просто скажите, на работу это не влияет никак.</p>
       </div></div>
     </div>
 
     <div class="accordion-item reveal reveal-delay-2 bg-white rounded-xl ambient-shadow" data-open="false">
       <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-2">
-        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ2">Сколько сессий понадобится?</span>
+        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ2">Почему нет фиксированной цены?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </button>
       <div class="accordion-body" id="faq-panel-2" role="region"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA2">Зависит от задачи. Конкретный вопрос обычно закрывается за 3–4 встречи. Большие темы — карьера, направление, уверенность в себе — занимают 6–10. Поймём после знакомства.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA2">Я учусь по программе ICF Level 2 и набираю практику. Брать за это полную цену было бы нечестно, а работать совсем даром значит обесценивать то, что мы делаем вместе. Поэтому решение остаётся за вами.</p>
       </div></div>
     </div>
 
     <div class="accordion-item reveal reveal-delay-3 bg-white rounded-xl ambient-shadow" data-open="false">
       <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-3">
-        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ3">Когда будут видны результаты?</span>
+        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ3">Сколько сессий понадобится?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </button>
       <div class="accordion-body" id="faq-panel-3" role="region"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA3">Обычно уже после первых одной-двух встреч становится яснее в голове и тише внутри. Более серьёзные сдвиги — за 4–8 сессий, зависит от того, сколько вы делаете между ними.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA3">Зависит от задачи. Конкретный вопрос обычно закрывается за 3–4 сессии. Большие темы вроде карьеры, направления или уверенности в себе занимают 6–10. Поймём после знакомства.</p>
       </div></div>
     </div>
 
     <div class="accordion-item reveal reveal-delay-4 bg-white rounded-xl ambient-shadow" data-open="false">
       <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-4">
-        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ4">Вы младше меня. Это не помешает?</span>
+        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ4">Когда будут видны результаты?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </button>
       <div class="accordion-body" id="faq-panel-4" role="region"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA4">Коучинг — не про то, что я прожила больше и теперь научу. Наоборот: я не даю советов, а задаю вопросы, ответ на которые есть только у вас. Опыт вашей жизни — ваш, моя работа помочь его услышать. Разница в возрасте тут скорее помогает: я не стану примерять на вас свою историю.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA4">Обычно уже после первых одной-двух сессий становится яснее в голове и тише внутри. Более серьёзные сдвиги занимают 6–10 сессий, зависит от того, сколько вы делаете между ними.</p>
       </div></div>
     </div>
 
     <div class="accordion-item reveal reveal-delay-5 bg-white rounded-xl ambient-shadow" data-open="false">
       <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-5">
-        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ5">Сколько платить?</span>
+        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ5">Что будет с тем, что я расскажу?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </button>
       <div class="accordion-body" id="faq-panel-5" role="region"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA5">Обычно 1000–2000 ₽ за встречу — это ориентир, а не цена. Платите столько, сколько считаете справедливым, после встречи. Способ перевода обсудим при записи. Если сейчас не можете, просто скажите: на работу это не влияет никак.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA5">Всё, что вы говорите на сессии, остаётся между нами. Я не рассказываю о клиентах и не показываю записи. Есть два исключения, о которых по Кодексу этики ICF я обязана предупредить заранее: угроза жизни и прямое требование закона. Ещё я пока учусь, и часть практики проходит с супервизором: там разбирают мою работу, а не вас, и без имён. Если вам это не подходит, скажите, обсудим.</p>
       </div></div>
     </div>
 
     <div class="accordion-item reveal bg-white rounded-xl ambient-shadow" data-open="false">
       <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-6">
-        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ6">А если после первой встречи я пойму, что не подходит?</span>
+        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ6">А если нужно перенести сессию?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </button>
       <div class="accordion-body" id="faq-panel-6" role="region"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA6">Тогда не продолжаем. Объяснять причины не нужно, никаких обязательств вы на себя не брали.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA6">Перенести можно, просто предупредите заранее. Планы меняются, я это понимаю. Если переносы станут постоянными, мы про это поговорим: обычно это что-то говорит про саму работу, а не про расписание.</p>
       </div></div>
     </div>
 
     <div class="accordion-item reveal bg-white rounded-xl ambient-shadow" data-open="false">
       <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-7">
-        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ7">Почему нет фиксированной цены?</span>
+        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ7">А если после первой сессии я пойму, что не подходит?</span>
         <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
       </button>
       <div class="accordion-body" id="faq-panel-7" role="region"><div class="accordion-body-inner">
-        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA7">Я учусь по программе ICF Level 2 и набираю практику. Брать за это полную цену было бы нечестно, а работать совсем даром — обесценивать то, что мы делаем вместе. Поэтому есть ориентир, а решение остаётся за вами.</p>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA7">Тогда не продолжаем. Объяснять причины не нужно, никаких обязательств вы на себя не брали.</p>
+      </div></div>
+    </div>
+
+
+    <div class="accordion-item reveal bg-white rounded-xl ambient-shadow" data-open="false">
+      <button type="button" class="accordion-header w-full text-left flex justify-between items-center px-6 py-5 gap-4" aria-expanded="false" aria-controls="faq-panel-8">
+        <span class="font-bold text-[#0F1F3D] text-base sm:text-lg leading-snug" data-i18n="faqQ8">Кому коучинг НЕ подойдёт?</span>
+        <span class="accordion-icon shrink-0 text-2xl font-light leading-none select-none text-[#2952A3]">+</span>
+      </button>
+      <div class="accordion-body" id="faq-panel-8" role="region"><div class="accordion-body-inner">
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-[#2952A3]/10 mx-6 pt-4 pb-6" data-i18n="faqA8">Коучинг не подойдёт, если вы сейчас в остром состоянии. Тут нужен психотерапевт, а не коуч. И не сработает, если вы ждёте, что вам скажут, как правильно. Коучинг работает там, где есть готовность взять ответственность и что-то делать.</p>
       </div></div>
     </div>
 
   </div>
+</div>
 </section>
 
 <!-- Application CTA -->
-<section id="apply" class="py-16 md:py-24 px-5 sm:px-8 bg-surface-container-low">
+<section id="apply" class="py-20 md:py-28 px-5 sm:px-8">
   <div class="max-w-2xl mx-auto text-center">
     <h2 class="reveal text-4xl md:text-5xl font-bold text-[#0F1F3D] mb-4" data-i18n="applyH2">ЗАПИСАТЬСЯ<br/><span class="serif-italic text-[#2952A3]">на сессию.</span></h2>
-    <p class="reveal reveal-delay-1 text-on-surface-variant mb-10" data-i18n="applyP">Напишите пару слов о себе и о том, с чем хотите поработать. Отвечаю в течение 4 рабочих дней и предлагаю время для знакомства.</p>
+    <p class="reveal reveal-delay-1 text-on-surface-variant mb-10" data-i18n="applyP">Напишите пару слов о себе и о том, с чем хотите поработать.</p>
     <a href="https://t.me/tawtaw20"  target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-2 inline-block bg-[#0F1F3D] text-white px-10 py-4 rounded-full font-bold text-sm tracking-widest hover:bg-[#2952A3] transition-colors" data-i18n="applyNow" data-i18n-href="applyFormUrl">НАПИСАТЬ В TELEGRAM</a>
   </div>
 </section>
@@ -820,17 +913,17 @@
       <div class="flex flex-col gap-3">
         <a href="#about" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors" data-i18n="navAbout">Обо мне</a>
         <a href="#how" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors" data-i18n="navHow">Как это устроено</a>
-        <a href="#who" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors" data-i18n="navWho">Кому подойдёт</a>
+        <a href="#pain" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors" data-i18n="navWho">Кому подойдёт</a>
         <a href="#faq" class="text-[#FAFAF6]/80 hover:text-white text-sm transition-colors" data-i18n="navFaq">Вопросы</a>
       </div>
 
     </div>
     <div class="space-y-4">
-      <p class="text-sm font-medium" data-i18n="footerSpotsLimited">Записаться можно прямо сейчас.</p>
+      <p class="text-sm font-medium" data-i18n="footerSpotsLimited">Напишите мне, и начнём.</p>
       <a href="#apply" class="inline-block bg-white text-[#0F1F3D] px-6 py-3 rounded-full font-bold text-xs tracking-widest hover:bg-[#2952A3] hover:text-white transition-colors" data-i18n="applyNow">НАПИСАТЬ В TELEGRAM</a>
     </div>
   </div>
-  <div class="border-t border-white/10 pt-8 px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+  <div class="border-t border-white/10 pt-8 px-8 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
     <p class="text-xs text-[#FAFAF6]/40 uppercase tracking-widest" data-i18n="footerCopyright">© 2026 Варвара Шарова. Все права защищены.</p>
     <div class="flex gap-6">
       <a href="/impressum.html" class="text-[#FAFAF6]/60 hover:text-white text-xs transition-colors font-semibold" data-i18n="footerImpressum">Правовая информация (Impressum)</a>
@@ -889,7 +982,7 @@
   // ── Nav: glass on scroll + active link spy ─────────────────
   const nav = document.getElementById('main-nav');
   const navLinks = document.querySelectorAll('.nav-link');
-  const sections = ['pain','coaching','who','about','how','waitlist','faq','apply']
+  const sections = ['coaching','pain','who','about','how','faq','apply']
     .map(id => document.getElementById(id)).filter(Boolean);
 
   // Section offsets are cached: reading offsetTop inside the scroll handler
@@ -939,6 +1032,14 @@
 
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+  // ── Insight callout: light the bulb once, on first sight ───
+  document.querySelectorAll('.insight').forEach(el => {
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); obs.disconnect(); } });
+    }, { threshold: 0.6 });
+    obs.observe(el);
+  });
+
   // ── Accordion (smooth grid-template-rows animation) ─────────
   document.querySelectorAll('.accordion-item').forEach(item => {
     const header = item.querySelector('.accordion-header');
@@ -954,6 +1055,88 @@
       }
     });
   });
+
+
+  // ── Motion: headline stagger + micro-motion ─────────────────
+  // Headlines assemble word by word; photos drift a few pixels against
+  // the scroll; card numbers tick up into place.
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const main = document.querySelector('main');
+    if (!main || !main.offsetHeight) return; // hidden behind the maintenance screen
+
+    /* 1 ── Headline word stagger */
+    const headObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('hw-on'); headObserver.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+
+    document.querySelectorAll('main h2.reveal').forEach(h => {
+      let i = 0;
+      (function split(node) {
+        [...node.childNodes].forEach(ch => {
+          if (ch.nodeType === 3 && ch.textContent.trim()) {
+            const frag = document.createDocumentFragment();
+            ch.textContent.split(/(\s+)/).forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              const w = document.createElement('span');
+              w.className = 'hw';
+              w.style.setProperty('--wd', (i++ * 60) + 'ms');
+              w.textContent = part;
+              frag.appendChild(w);
+            });
+            node.replaceChild(frag, ch);
+          } else if (ch.nodeType === 1 && ch.tagName !== 'BR') split(ch);
+        });
+      })(h);
+      // Accent words (EB Garamond italics) land a beat after the rest
+      h.querySelectorAll('em .hw, .serif-italic .hw').forEach(w => {
+        w.style.setProperty('--wd', (parseFloat(w.style.getPropertyValue('--wd')) + 200) + 'ms');
+      });
+      h.classList.remove('reveal', 'from-left', 'from-right'); // words own the entrance now
+      headObserver.observe(h);
+    });
+
+    /* 2 ── Card numbers tick into place */
+    const numObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        numObserver.unobserve(e.target);
+        const el = e.target, target = parseInt(el.textContent, 10);
+        let n = 0;
+        const tick = () => {
+          el.textContent = String(n).padStart(2, '0');
+          if (n++ < target) setTimeout(tick, 90);
+        };
+        tick();
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('#pain span.text-4xl, #results span.text-4xl, #how span.text-4xl').forEach(el => {
+      if (/^\d+$/.test(el.textContent.trim())) numObserver.observe(el);
+    });
+
+    /* 3 ── Photo parallax (not the about photo, which has its own hover scale) */
+    const plx = []; // hero photo is a two-layer cutout; moving the layers would split it
+    plx.forEach(img => { img.style.willChange = 'transform'; });
+
+    function drawFrame() {
+      if (window.innerWidth < 768) { plx.forEach(img => { img.style.transform = ''; }); return; }
+      plx.forEach(img => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const shift = Math.max(-18, Math.min(18, (r.top + r.height / 2 - window.innerHeight / 2) * -0.05));
+        img.style.transform = `translateY(${shift}px) scale(1.08)`;
+      });
+    }
+
+    let raf = false;
+    window.addEventListener('scroll', () => {
+      if (!raf) { raf = true; requestAnimationFrame(() => { raf = false; drawFrame(); }); }
+    }, { passive: true });
+    drawFrame();
+  })();
 
   function handleWaitlist(e) {
     e.preventDefault();
