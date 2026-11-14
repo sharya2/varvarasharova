@@ -994,7 +994,10 @@
   // forces a synchronous layout on every event, which stutters on mobile.
   let offsets = [];
   function measure() {
-    offsets = sections.map(sec => ({ id: sec.id, top: sec.offsetTop }));
+    // Sorted by position on the page: the spy keeps the last section scrolled
+    // past, so list order must match page order or a later one is never picked.
+    offsets = sections.map(sec => ({ id: sec.id, top: sec.offsetTop }))
+      .sort((a, b) => a.top - b.top);
   }
   measure();
   window.addEventListener('resize', measure, { passive: true });
