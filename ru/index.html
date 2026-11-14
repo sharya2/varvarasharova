@@ -401,25 +401,27 @@
     text-transform: uppercase; white-space: nowrap;
   }
 
-  /* ── Russian page only ──────────────────────────────────────
-     The English page keeps its current hero for now. Everything below is
-     either inside [data-ru-only] or scoped to html[lang="ru"]. */
+  /* Elements marked exist on the Russian page only:
+     hidden here, and build-ru.mjs strips the attribute so they show there. */
   [data-ru-only] { display: none !important; }
 
+  /* ── Hero ──────────────────────────────────────────────────
+     "html" prefix lifts these above the Tailwind utilities they override. */
+
   /* Hero without a big photo: text spans the page, lined up with the nav,
-     and a small round photo signs it next to "с Варварой Шаровой" */
-  html[lang="ru"] .hero-text {
+     and a small round photo signs it next to "with Varvara Sharova" */
+  html .hero-text {
     width: 100%; max-width: 1280px; margin: 0 auto;
     padding-left: 2rem; padding-right: 2rem;
   }
-  html[lang="ru"] .hero-title { font-size: 42px; max-width: 15ch; }
-  @media (min-width: 640px)  { html[lang="ru"] .hero-title { font-size: 56px; } }
-  @media (min-width: 768px)  { html[lang="ru"] .hero-title { font-size: 72px; } }
-  @media (min-width: 1024px) { html[lang="ru"] .hero-title { font-size: 84px; } }
-  @media (min-width: 1280px) { html[lang="ru"] .hero-title { font-size: 96px; } }
-  html[lang="ru"] .hero-text .hero-body { max-width: 36rem; }
+  html .hero-title { font-size: 42px; max-width: 15ch; }
+  @media (min-width: 640px)  { html .hero-title { font-size: 56px; } }
+  @media (min-width: 768px)  { html .hero-title { font-size: 72px; } }
+  @media (min-width: 1024px) { html .hero-title { font-size: 84px; } }
+  @media (min-width: 1280px) { html .hero-title { font-size: 96px; } }
+  html .hero-text .hero-body { max-width: 36rem; }
 
-  html[lang="ru"] .hero-label { display: flex; align-items: center; gap: 16px; }
+  html .hero-label { display: flex; align-items: center; gap: 16px; }
   .hero-avatar {
     flex: none; width: 72px; height: 72px; border-radius: 50%;
     overflow: hidden; background: #EDE9DF;
@@ -437,16 +439,16 @@
   }
 
   /* CTA stays on one line on phones */
-  html[lang="ru"] .hero-cta a { white-space: nowrap; }
+  html .hero-cta a { white-space: nowrap; }
   @media (max-width: 639px) {
-    html[lang="ru"] .hero-cta a { padding-left: 1.75rem; padding-right: 1.75rem; font-size: 15px; }
+    html .hero-cta a { padding-left: 1.75rem; padding-right: 1.75rem; font-size: 15px; }
   }
 
   /* Photo collage centred while the about section is a single column */
-  @media (max-width: 1023px) { html[lang="ru"] #about .aspect-\[1\/1\.36\] { margin-left: auto; margin-right: auto; } }
+  @media (max-width: 1023px) { html #about .aspect-\[1\/1\.36\] { margin-left: auto; margin-right: auto; } }
 
   /* Keep "/ 1 час" together instead of orphaning the unit on phones */
-  html[lang="ru"] #how h4 span { white-space: nowrap; }
+  html #how h4 span { white-space: nowrap; }
 
   /* ── Responsive global fixes ── */
   @media (max-width: 640px) {
@@ -517,10 +519,10 @@
   <div class="hero-text w-full md:w-1/2 px-8 md:px-12 lg:px-16 xl:pl-[max(4rem,calc((100vw-1216px)/2))] py-12 md:py-16 flex flex-col justify-center">
     <h1 class="hero-title font-headline font-extrabold text-[#0F1F3D] text-5xl md:text-[66px] leading-[1.05] tracking-tighter mb-4" data-i18n="heroTitle">КОУЧИНГ ДЛЯ ТЕХ, КТО ИДЁТ <em class="serif-italic text-[#2952A3]">СВОИМ</em> ПУТЁМ</h1>
     <div class="mb-8 hero-label">
-      <span class="hero-avatar" aria-hidden="true"><img alt="" src="/hero-cutout.webp" width="1080" height="1080" decoding="async"></span>
+      <span class="hero-avatar" aria-hidden="true"><img alt="" src="/hero-cutout.webp" width="1080" height="1080" fetchpriority="high" decoding="async"></span>
       <span class="hero-byline">
         <span class="serif-italic text-2xl md:text-3xl text-[#2952A3] opacity-90 block" data-i18n="heroLabel">с Варварой Шаровой</span>
-        <small class="hero-role">коуч, практикующий по стандартам ICF</small>
+        <small class="hero-role" data-i18n="heroRole">коуч, практикующий по стандартам ICF</small>
       </span>
     </div>
     <p class="hero-body text-lg text-on-surface-variant max-w-lg mb-10 leading-relaxed" data-i18n="heroBody">Для тех, кто переехал, меняет сферу или давно живёт не свою жизнь. Разберёмся, чего хотите именно вы, и превратим это в шаги, которые вы правда сделаете.</p>
@@ -613,7 +615,7 @@
       </div>
       <div class="reveal reveal-delay-2 flex flex-col gap-8">
         <div class="bg-[#0F1F3D] rounded-xl p-10 text-white">
-          <h3 class="text-xl font-bold mb-6" data-i18n="coachingDarkH3">Что мы делаем на сессиях:</h3>
+          <h3 class="text-xl font-bold mb-6" data-i18n="coachingDarkH3">Что мы делаем на сессиях</h3>
           <ul class="space-y-4">
             <li class="flex items-start gap-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#82a7fd" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
@@ -654,7 +656,7 @@
       </div>
       <div class="lg:col-span-7 space-y-8">
         <div class="bg-white rounded-xl p-8 ambient-shadow space-y-4">
-          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutWhyH3">Почему я.</h3>
+          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutWhyH3">Почему я</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutWhy1">Слушаю внимательно и слышу, что вас на самом деле волнует.</span></li>
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutWhy2">Аналитический склад ума: помогаю ставить цели и находить к ним путь.</span></li>
@@ -663,7 +665,7 @@
           </ul>
         </div>
         <div class="bg-surface-container-high/40 rounded-xl p-8 space-y-4">
-          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutPathH3">Мой путь.</h3>
+          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutPathH3">Мой путь</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath1">В 16 уехала одна по обмену в Германию. Там, в немецкой семье, выучила языки.</span></li>
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath2">После гуманитарного Лицея ВШЭ ушла в бизнес и технологии. Сама не ожидала.</span></li>
@@ -671,7 +673,7 @@
           </ul>
         </div>
         <div class="bg-white rounded-xl p-8 ambient-shadow space-y-4">
-          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutNowH3">Сейчас:</h3>
+          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutNowH3">Сейчас</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow1">TUM: бакалавриат Management and Technology окончен, сейчас магистратура.</span></li>
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow3">Работаю в SAP со стартапами. Обожаю свою работу :)</span></li>
@@ -763,7 +765,7 @@
         <p class="text-sm text-on-surface-variant leading-relaxed mb-8" data-i18n="proSub">Онлайн в Google Meet · раз в неделю или в две · конфиденциально, в рамках Кодекса этики ICF</p>
         <div class="space-y-5 mb-8">
           <div>
-            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proAskLabel">Что нужно от вас:</p>
+            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proAskLabel">Что нужно от вас</p>
             <ul class="space-y-2 text-sm text-on-surface-variant">
               <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proAsk1">Приходить. И быть честными, в первую очередь с собой.</span></li>
               <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proAsk2">Делать между сессиями то, о чём договорились.</span></li>
@@ -771,7 +773,7 @@
             </ul>
           </div>
           <div>
-            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proPayLabel">Оплата:</p>
+            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proPayLabel">Оплата</p>
             <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="proPay">Сессии идут за донат: после сессии вы платите столько, сколько считаете справедливым.</p>
             <p class="text-sm text-on-surface-variant leading-relaxed mt-3" data-i18n="proPayWhy">Я учусь по программе с аккредитацией ICF и набираю практику, поэтому беру немного людей, чтобы на каждого хватало внимания.</p>
           </div>

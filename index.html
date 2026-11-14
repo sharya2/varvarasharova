@@ -401,25 +401,27 @@
     text-transform: uppercase; white-space: nowrap;
   }
 
-  /* ── Russian page only ──────────────────────────────────────
-     The English page keeps its current hero for now. Everything below is
-     either inside [data-ru-only] or scoped to html[lang="ru"]. */
+  /* Elements marked data-ru-only exist on the Russian page only:
+     hidden here, and build-ru.mjs strips the attribute so they show there. */
   [data-ru-only] { display: none !important; }
 
+  /* ── Hero ──────────────────────────────────────────────────
+     "html" prefix lifts these above the Tailwind utilities they override. */
+
   /* Hero without a big photo: text spans the page, lined up with the nav,
-     and a small round photo signs it next to "с Варварой Шаровой" */
-  html[lang="ru"] .hero-text {
+     and a small round photo signs it next to "with Varvara Sharova" */
+  html .hero-text {
     width: 100%; max-width: 1280px; margin: 0 auto;
     padding-left: 2rem; padding-right: 2rem;
   }
-  html[lang="ru"] .hero-title { font-size: 42px; max-width: 15ch; }
-  @media (min-width: 640px)  { html[lang="ru"] .hero-title { font-size: 56px; } }
-  @media (min-width: 768px)  { html[lang="ru"] .hero-title { font-size: 72px; } }
-  @media (min-width: 1024px) { html[lang="ru"] .hero-title { font-size: 84px; } }
-  @media (min-width: 1280px) { html[lang="ru"] .hero-title { font-size: 96px; } }
-  html[lang="ru"] .hero-text .hero-body { max-width: 36rem; }
+  html .hero-title { font-size: 42px; max-width: 15ch; }
+  @media (min-width: 640px)  { html .hero-title { font-size: 56px; } }
+  @media (min-width: 768px)  { html .hero-title { font-size: 72px; } }
+  @media (min-width: 1024px) { html .hero-title { font-size: 84px; } }
+  @media (min-width: 1280px) { html .hero-title { font-size: 96px; } }
+  html .hero-text .hero-body { max-width: 36rem; }
 
-  html[lang="ru"] .hero-label { display: flex; align-items: center; gap: 16px; }
+  html .hero-label { display: flex; align-items: center; gap: 16px; }
   .hero-avatar {
     flex: none; width: 72px; height: 72px; border-radius: 50%;
     overflow: hidden; background: #EDE9DF;
@@ -437,16 +439,16 @@
   }
 
   /* CTA stays on one line on phones */
-  html[lang="ru"] .hero-cta a { white-space: nowrap; }
+  html .hero-cta a { white-space: nowrap; }
   @media (max-width: 639px) {
-    html[lang="ru"] .hero-cta a { padding-left: 1.75rem; padding-right: 1.75rem; font-size: 15px; }
+    html .hero-cta a { padding-left: 1.75rem; padding-right: 1.75rem; font-size: 15px; }
   }
 
   /* Photo collage centred while the about section is a single column */
-  @media (max-width: 1023px) { html[lang="ru"] #about .aspect-\[1\/1\.36\] { margin-left: auto; margin-right: auto; } }
+  @media (max-width: 1023px) { html #about .aspect-\[1\/1\.36\] { margin-left: auto; margin-right: auto; } }
 
   /* Keep "/ 1 час" together instead of orphaning the unit on phones */
-  html[lang="ru"] #how h4 span { white-space: nowrap; }
+  html #how h4 span { white-space: nowrap; }
 
   /* ── Responsive global fixes ── */
   @media (max-width: 640px) {
@@ -531,10 +533,10 @@
       COACHING FOR PEOPLE WHO DO IT THEIR <em class="serif-italic text-[#2952A3]">OWN</em> WAY
     </h1>
     <div class="mb-8 hero-label">
-      <span class="hero-avatar" aria-hidden="true" data-ru-only><img alt="" src="hero-cutout.webp" width="1080" height="1080" loading="lazy" decoding="async"></span>
+      <span class="hero-avatar" aria-hidden="true"><img alt="" src="hero-cutout.webp" width="1080" height="1080" fetchpriority="high" decoding="async"></span>
       <span class="hero-byline">
         <span class="serif-italic text-2xl md:text-3xl text-[#2952A3] opacity-90 block" data-i18n="heroLabel">with Varvara Sharova</span>
-        <small class="hero-role" data-ru-only>коуч, практикующий по стандартам ICF</small>
+        <small class="hero-role" data-i18n="heroRole">Coach practicing to ICF standards</small>
       </span>
     </div>
     <p class="hero-body text-lg text-on-surface-variant max-w-lg mb-10 leading-relaxed" data-i18n="heroBody">
@@ -544,14 +546,7 @@
       <a href="#apply" class="bg-[#2952A3] text-[#FAFAF6] px-10 py-4 rounded-full font-semibold hover:bg-[#0F1F3D] transition-colors ambient-shadow" data-i18n="heroCta">BOOK AN INTRO CALL</a>
     </div>
   </div>
-  <div class="hero-photo w-full md:w-1/2 flex items-center justify-center px-8 md:px-12 py-10 md:py-16" data-omit-ru>
-    <div class="relative w-full max-w-[min(520px,calc((100vh-200px)/1.18))] aspect-[1/1.18]">
-      <div class="absolute inset-x-0 bottom-0 h-[79%] bg-[#0F1F3D] [border-radius:50%_50%_28px_28px/53.7%_53.7%_28px_28px] overflow-hidden">
-        <div class="absolute inset-x-0 bottom-0 h-[126.58%]" aria-hidden="true"><img alt="" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[112%] max-w-none" src="hero-cutout.webp" width="1080" height="1080" fetchpriority="high" decoding="async"></div>
-      </div>
-      <div class="absolute inset-0 [clip-path:inset(0_0_69%_0)]"><img alt="Varvara Sharova" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[112%] max-w-none" src="hero-cutout.webp" width="1080" height="1080" fetchpriority="high" decoding="async"></div>
-    </div>
-  </div></section>
+</section>
 
 <!-- Pain Points (also the "Who it's for" nav target) -->
 <section id="pain" class=" py-20 md:py-28 px-5 sm:px-8 scroll-mt-16">
@@ -642,7 +637,7 @@
       </div>
       <div class="reveal reveal-delay-2 flex flex-col gap-8">
         <div class="bg-[#0F1F3D] rounded-xl p-10 text-white">
-          <h3 class="text-xl font-bold mb-6" data-i18n="coachingDarkH3">What we actually do in sessions:</h3>
+          <h3 class="text-xl font-bold mb-6" data-i18n="coachingDarkH3">What we actually do in sessions</h3>
           <ul class="space-y-4">
             <li class="flex items-start gap-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#82a7fd" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
@@ -683,7 +678,7 @@
       </div>
       <div class="lg:col-span-7 space-y-8">
         <div class="bg-white rounded-xl p-8 ambient-shadow space-y-4">
-          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutWhyH3">Why me.</h3>
+          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutWhyH3">Why me</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutWhy1">I listen closely and hear what's actually on your mind.</span></li>
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutWhy2">I think analytically: I help you set goals and find the way to them.</span></li>
@@ -692,7 +687,7 @@
           </ul>
         </div>
         <div class="bg-surface-container-high/40 rounded-xl p-8 space-y-4">
-          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutPathH3">My path.</h3>
+          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutPathH3">My path</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath1">Left Russia alone at 16 for an exchange year, living with a German family. That's where the languages came from</span></li>
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutPath2">Humanities track at the HSE Lyceum in Moscow, then went into business and tech anyway. Didn't see that coming myself</span></li>
@@ -700,7 +695,7 @@
           </ul>
         </div>
         <div class="bg-white rounded-xl p-8 ambient-shadow space-y-4">
-          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutNowH3">Now:</h3>
+          <h3 class="text-sm font-bold tracking-[0.2em] text-[#0F1F3D] uppercase" data-i18n="aboutNowH3">Now</h3>
           <ul class="space-y-3 text-sm text-on-surface-variant">
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow1">At TUM: bachelor's done, master's in progress</span></li>
             <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="aboutNow3">Working a job I actually like through SAP STAR, a rotational program SAP runs for students</span></li>
@@ -792,7 +787,7 @@
         <p class="text-sm text-on-surface-variant leading-relaxed mb-8" data-i18n="proSub">Online via Google Meet · Weekly or bi-weekly · Confidential, within the ICF Code of Ethics</p>
         <div class="space-y-5 mb-8">
           <div>
-            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proAskLabel">What I ask in return:</p>
+            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proAskLabel">What I ask in return</p>
             <ul class="space-y-2 text-sm text-on-surface-variant">
               <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proAsk1">Show up. Be honest, with yourself first.</span></li>
               <li class="flex gap-2"><span class="text-[#2952A3] font-bold shrink-0">→</span><span data-i18n="proAsk2">Do what we agreed on between sessions.</span></li>
@@ -800,7 +795,7 @@
             </ul>
           </div>
           <div>
-            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proPayLabel">Payment:</p>
+            <p class="text-xs font-bold text-[#0F1F3D] uppercase tracking-widest mb-3" data-i18n="proPayLabel">Payment</p>
             <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="proPay">Sessions run on a donation basis. You pay what you think is fair, after the session.</p>
             <p class="text-sm text-on-surface-variant leading-relaxed mt-3" data-i18n="proPayWhy">Why: I'm training in an ICF-accredited coaching program and building up practice. I take a limited number of people, so I can give each of them proper attention.</p>
           </div>

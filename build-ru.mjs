@@ -128,13 +128,8 @@ out = out.replace(
 // 5. Drop English-only elements
 out = dropOmitted(out);
 
-// 5b. Russian-only elements: show them, and load the hero avatar eagerly
-//     (it is lazy in index.html because it is hidden on the English page)
+// 5b. Russian-only elements: show them
 out = out.replace(/\s+data-ru-only(?=[\s>])/g, '');
-out = out.replace(
-  '<img alt="" src="hero-cutout.webp" width="1080" height="1080" loading="lazy"',
-  '<img alt="" src="hero-cutout.webp" width="1080" height="1080"'
-);
 
 // 6. Relative asset paths — the Russian page lives one level deep
 for (const asset of [
