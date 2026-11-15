@@ -464,6 +464,42 @@
   .apply-chat-note { font-size: 13px; color: #5A5A4A; margin-top: 0.9rem; }
   @media (prefers-reduced-motion: reduce) { .apply-bubble, .apply-bubble:hover { transform: none; transition: none; } }
 
+  /* ── Testimonials ──────────────────────────────────────────
+     The key line of a review, set large; a light-cobalt marker draws in
+     under the <mark> once the line scrolls into view (.reveal → .visible).
+     The background is one flat colour, sized, not a gradient fade. */
+  .review-pull {
+    font-weight: 800; color: #0F1F3D; letter-spacing: -0.01em;
+    font-size: 26px; line-height: 1.3;
+  }
+  @media (min-width: 768px)  { .review-pull { font-size: 34px; } }
+  @media (min-width: 1280px) { .review-pull { font-size: 40px; } }
+  .review-pull mark {
+    color: inherit; padding: 0 0.06em;
+    background: linear-gradient(#B8CAEA, #B8CAEA) no-repeat 0 85% / 0% 0.45em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    transition: background-size 1000ms cubic-bezier(.2,.7,.2,1) 400ms;
+  }
+  .review-pull.visible mark { background-size: 100% 0.45em; }
+  @media (prefers-reduced-motion: reduce) {
+    .review-pull mark { transition: none; background-size: 100% 0.45em; }
+  }
+  .review-orig { border-top: 1px solid #E5E3D8; padding-top: 1rem; }
+  .review-orig summary {
+    cursor: pointer; list-style: none; display: inline-flex; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #2952A3;
+  }
+  .review-orig summary::-webkit-details-marker { display: none; }
+  .review-orig summary::after { content: '+'; }
+  .review-orig[open] summary::after { content: '−'; }
+  .review-orig p { margin-top: 0.9rem; font-size: 15px; line-height: 1.6; color: #5A5A4A; }
+
+  /* Russian nav has one link more and longer words: tighten it on narrow desktops */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    html[lang="ru"] #main-nav .gap-6 { gap: 1rem; }
+  }
+
   /* Keep "/ 1 час" together instead of orphaning the unit on phones */
   html #how h4 span { white-space: nowrap; }
 
@@ -520,6 +556,7 @@
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#about" data-i18n="navAbout">About</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#coaching" data-i18n="navCoaching">What is coaching</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#how" data-i18n="navHow">How it works</a>
+      <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#testimonials" data-i18n="navReviews" data-ru-only>Reviews</a>
       <a class="nav-link text-slate-500 hover:text-[#0F1F3D] text-sm font-medium pb-1" href="#faq" data-i18n="navFaq">FAQ</a>
     </div>
     <div class="hidden lg:flex items-center gap-3">
@@ -536,6 +573,7 @@
     <a href="#about" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navAbout">About</a>
     <a href="#coaching" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navCoaching">What is coaching</a>
     <a href="#how" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navHow">How it works</a>
+    <a href="#testimonials" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navReviews" data-ru-only>Reviews</a>
     <a href="#faq" class="text-[#0F1F3D] text-sm font-medium px-8 py-3 border-b border-[#E5E3D8] block hover:bg-[#f4f4f0] transition-colors" data-i18n="navFaq">FAQ</a>
     <a href="#apply" class="mx-8 my-4 bg-[#2952A3] text-white text-center py-3 rounded-full font-bold text-xs tracking-widest block" data-i18n="navCta">BOOK A CALL</a>
   </div>
@@ -722,29 +760,6 @@
   </div>
 </section>
 
-<!-- Testimonials (hidden until there are real ones: 2–3 short quotes from
-     certification practice clients, shared with their permission, first name
-     only. Fill in the t* keys here and in i18n-ru.json, then remove "hidden".) -->
-<section id="testimonials" class="hidden py-20 md:py-28 px-5 sm:px-8">
-  <div class="max-w-[1216px] mx-auto">
-    <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-12" data-i18n="testimonialsH2">WHAT CLIENTS SAY</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <figure class="reveal bg-white p-8 rounded-xl ambient-shadow flex flex-col justify-between gap-6">
-        <blockquote class="text-[#0F1F3D] leading-relaxed" data-i18n="t1Quote">[Quote]</blockquote>
-        <figcaption class="text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t1Name">[First name]</figcaption>
-      </figure>
-      <figure class="reveal reveal-delay-1 bg-white p-8 rounded-xl ambient-shadow flex flex-col justify-between gap-6">
-        <blockquote class="text-[#0F1F3D] leading-relaxed" data-i18n="t2Quote">[Quote]</blockquote>
-        <figcaption class="text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t2Name">[First name]</figcaption>
-      </figure>
-      <figure class="reveal reveal-delay-2 bg-white p-8 rounded-xl ambient-shadow flex flex-col justify-between gap-6">
-        <blockquote class="text-[#0F1F3D] leading-relaxed" data-i18n="t3Quote">[Quote]</blockquote>
-        <figcaption class="text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t3Name">[First name]</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <!-- How It Works -->
 <section id="how" class=" py-20 md:py-28 px-5 sm:px-8">
   <div class="max-w-[1216px] mx-auto flex flex-col lg:flex-row gap-16">
@@ -818,6 +833,30 @@
         <p class="text-center mt-4 text-xs text-on-surface-variant" data-i18n="proFooterNote">The intro call is free. I reply within 4 working days.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Testimonials: Russian page only for now (data-ru-only). Published with the
+     client's permission, without names. Markup holds the client's English
+     original; i18n-ru.json holds the translation (t1Pull, t1Quote), and the
+     original sits under "Оригинал на английском". -->
+<section id="testimonials" class="py-20 md:py-28 px-5 sm:px-8" data-ru-only>
+  <div class="max-w-[1216px] mx-auto">
+    <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-4" data-i18n="testimonialsH2">WHAT CLIENTS SAY</h2>
+    <p class="reveal reveal-delay-1 text-on-surface-variant mb-12" data-i18n="testimonialsSub">Shared with permission, without names.</p>
+    <figure class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <!-- The line that carries the review, set large; the marker draws in on scroll -->
+      <p class="review-pull reveal lg:col-span-7" data-i18n="t1Pull">&hellip;her questions made me understand and <mark>face some things I probably didn&rsquo;t have the courage to face</mark>.</p>
+      <div class="reveal reveal-delay-2 lg:col-span-5 bg-white p-8 md:p-10 rounded-[20px] ambient-shadow flex flex-col gap-6">
+        <blockquote class="text-[#0F1F3D] leading-relaxed" data-i18n="t1Quote">Working with Varya felt safe and honest. Even though she heard my question for the first time, it felt like she knew exactly what questions to ask and in which direction to lead me. She never told me what I need to do to reach my goal, but her questions made me understand and face some things I probably didn&rsquo;t have the courage to face. Thank you very much! I thoroughly enjoyed the experience!</blockquote>
+        <figcaption class="text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t1Name">Client review</figcaption>
+        <!-- Russian page: the client's own words, one tap away from the translation -->
+        <details class="review-orig" data-ru-only>
+          <summary data-i18n="t1OrigLabel">Original</summary>
+          <p lang="en">Working with Varya felt safe and honest. Even though she heard my question for the first time, it felt like she knew exactly what questions to ask and in which direction to lead me. She never told me what I need to do to reach my goal, but her questions made me understand and face some things I probably didn&rsquo;t have the courage to face. Thank you very much! I thoroughly enjoyed the experience!</p>
+        </details>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -1031,8 +1070,11 @@
   // ── Nav: glass on scroll + active link spy ─────────────────
   const nav = document.getElementById('main-nav');
   const navLinks = document.querySelectorAll('.nav-link');
-  const sections = ['coaching','pain','who','about','how','faq','apply']
-    .map(id => document.getElementById(id)).filter(Boolean);
+  const sections = ['coaching','pain','who','about','how','testimonials','faq','apply']
+    .map(id => document.getElementById(id))
+    // Skip sections hidden on this page (e.g. RU-only testimonials on the
+    // English page): their offsetTop is 0, which would win at the very top.
+    .filter(sec => sec && sec.offsetParent !== null);
 
   // Section offsets are cached: reading offsetTop inside the scroll handler
   // forces a synchronous layout on every event, which stutters on mobile.
