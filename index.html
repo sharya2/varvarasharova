@@ -447,6 +447,23 @@
   /* Photo collage centred while the about section is a single column */
   @media (max-width: 1023px) { html #about .aspect-\[1\/1\.36\] { margin-left: auto; margin-right: auto; } }
 
+  /* Ready-made first message under the Telegram button (Russian page),
+     drawn as a sent chat bubble */
+  .apply-chat { margin-top: 0.5rem; display: flex; flex-direction: column; align-items: center; }
+  .apply-bubble {
+    display: inline-flex; align-items: flex-end; gap: 10px;
+    max-width: min(35rem, 100%); padding: 0.8rem 1rem 0.65rem 1.15rem;
+    background: #2952A3; color: #FAFAF6; text-align: left;
+    font-size: 17px; line-height: 1.4;
+    border-radius: 20px 20px 6px 20px;
+    transform: rotate(-1.5deg);
+    transition: transform 200ms ease, background 200ms ease;
+  }
+  .apply-bubble:hover, .apply-bubble:focus-visible { transform: rotate(0deg) translateY(-2px); background: #0F1F3D; }
+  .apply-bubble-meta { flex: none; font-size: 11px; opacity: 0.7; white-space: nowrap; }
+  .apply-chat-note { font-size: 13px; color: #5A5A4A; margin-top: 0.9rem; }
+  @media (prefers-reduced-motion: reduce) { .apply-bubble, .apply-bubble:hover { transform: none; transition: none; } }
+
   /* Keep "/ 1 час" together instead of orphaning the unit on phones */
   html #how h4 span { white-space: nowrap; }
 
@@ -923,7 +940,16 @@
   <div class="max-w-2xl mx-auto text-center">
     <h2 class="reveal text-4xl md:text-5xl font-bold text-[#0F1F3D] mb-4" data-i18n="applyH2">WRITE<br/><span class="serif-italic text-[#2952A3]">to me.</span></h2>
     <p class="reveal reveal-delay-1 text-on-surface-variant mb-10" data-i18n="applyP">Tell me what you're working on and what you want from coaching.</p>
-    <a href="https://forms.gle/1PJELwv8xzkfQRui6" data-i18n-href="applyFormUrl" target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-2 inline-block bg-[#0F1F3D] text-white px-10 py-4 rounded-full font-bold text-sm tracking-widest hover:bg-[#2952A3] transition-colors" data-i18n="applyNow">WRITE TO ME</a>
+    <a href="https://forms.gle/1PJELwv8xzkfQRui6" data-i18n-href="applyFormUrl" target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-2 inline-block bg-[#0F1F3D] text-white px-10 py-4 rounded-full font-bold text-sm tracking-widest hover:bg-[#2952A3] transition-colors" data-i18n="applyNow" data-omit-ru>WRITE TO ME</a>
+    <!-- Russian page only: the button opens an empty Telegram chat, so hand people
+         a ready first message, drawn as a sent chat bubble that opens the chat too -->
+    <div class="apply-chat reveal reveal-delay-2" data-ru-only>
+      <a class="apply-bubble" href="https://t.me/tawtaw20?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%AF%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D1%81%D0%B5%D1%81%D1%81%D0%B8%D1%8E-%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20%F0%9F%91%8B" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="applyBubble">Hi! Found you through your site, I’d like an intro call 👋</span>
+        <span class="apply-bubble-meta" aria-hidden="true" data-i18n="applyBubbleMeta">just now ✓✓</span>
+      </a>
+      <p class="apply-chat-note" data-i18n="applyChatNote">Tap it — and you’re in the chat.</p>
+    </div>
   </div>
 </section>
 
