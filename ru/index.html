@@ -815,10 +815,10 @@
   </div>
 </section>
 
-<!-- Testimonials: Russian page only for now (data-ru-only). Published with the
-     client's permission, without names. Markup holds the client's English
-     original; i18n-ru.json holds the translation (t1Pull, t1Quote), and the
-     original sits under "Оригинал на английском". -->
+<!-- Testimonials, on both pages. Published with the client's permission,
+     without names. Markup holds the client's English original; i18n-ru.json
+     holds the translation (t1Pull, t1Quote), and on the Russian page only the
+     original sits under "Оригинал на английском" (data-ru-only). -->
 <section id="testimonials" class="py-20 md:py-28 px-5 sm:px-8">
   <div class="max-w-[1216px] mx-auto">
     <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-4" data-i18n="testimonialsH2">ЧТО ГОВОРЯТ КЛИЕНТЫ</h2>
@@ -952,11 +952,10 @@
   <div class="max-w-2xl mx-auto text-center">
     <h2 class="reveal text-4xl md:text-5xl font-bold text-[#0F1F3D] mb-4" data-i18n="applyH2">ЗАПИСАТЬСЯ<br/><span class="serif-italic text-[#2952A3]">на сессию.</span></h2>
     <p class="reveal reveal-delay-1 text-on-surface-variant mb-10" data-i18n="applyP">Напишите пару слов о себе и о том, с чем хотите поработать.</p>
-
-    <!-- Russian page only: the button opens an empty Telegram chat, so hand people
-         a ready first message, drawn as a sent chat bubble that opens the chat too -->
+    <!-- A ready first message, drawn as a sent chat bubble. English: opens an email
+         with that text pre-filled. Russian: opens the Telegram chat (applyBubbleHref). -->
     <div class="apply-chat reveal reveal-delay-2">
-      <a class="apply-bubble" href="https://t.me/tawtaw20?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%AF%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D1%81%D0%B5%D1%81%D1%81%D0%B8%D1%8E-%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20%F0%9F%91%8B" target="_blank" rel="noopener noreferrer">
+      <a class="apply-bubble" href="https://t.me/tawtaw20?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%AF%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D1%81%D0%B5%D1%81%D1%81%D0%B8%D1%8E-%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20%F0%9F%91%8B" data-i18n-href="applyBubbleHref">
         <span data-i18n="applyBubble">Привет! Я с сайта, хочу на сессию‑знакомство 👋</span>
         <span class="apply-bubble-meta" aria-hidden="true" data-i18n="applyBubbleMeta">только что ✓✓</span>
       </a>
