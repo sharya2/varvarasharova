@@ -474,6 +474,10 @@
   }
   @media (min-width: 768px)  { .review-pull { font-size: 34px; } }
   @media (min-width: 1280px) { .review-pull { font-size: 40px; } }
+  /* In a review card the key line is smaller, so two cards sit side by side */
+  .review-pull--card { font-size: 22px; line-height: 1.3; }
+  @media (min-width: 768px)  { .review-pull--card { font-size: 24px; } }
+  @media (min-width: 1280px) { .review-pull--card { font-size: 26px; } }
   .review-pull mark {
     color: inherit; padding: 0 0.06em;
     background: linear-gradient(#B8CAEA, #B8CAEA) no-repeat 0 85% / 0% 0.45em;
@@ -815,27 +819,33 @@
   </div>
 </section>
 
-<!-- Testimonials, on both pages. Published with the client's permission,
-     without names. Markup holds the client's English original; i18n-ru.json
-     holds the translation (t1Pull, t1Quote), and on the Russian page only the
-     original sits under "Оригинал на английском" (data-ru-only). -->
 <section id="testimonials" class="py-20 md:py-28 px-5 sm:px-8">
+  <!-- Testimonials, on both pages, side by side. Published with permission,
+       without names. Review 1: markup holds the client's English original,
+       i18n-ru.json the translation, and the Russian page shows the original
+       under "Оригинал на английском" (data-ru-only). Review 2: the client wrote
+       both versions, so each page shows her own words. -->
   <div class="max-w-[1216px] mx-auto">
     <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-4" data-i18n="testimonialsH2">ЧТО ГОВОРЯТ КЛИЕНТЫ</h2>
     <p class="reveal reveal-delay-1 text-on-surface-variant mb-12" data-i18n="testimonialsSub">Публикую с согласия клиентов и без имён.</p>
-    <figure class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-      <!-- The line that carries the review, set large; the marker draws in on scroll -->
-      <p class="review-pull reveal lg:col-span-7" data-i18n="t1Pull">…её вопросы помогли мне понять некоторые вещи и <mark>посмотреть в глаза тому, на что у меня, наверное, раньше не хватало смелости</mark>.</p>
-      <div class="reveal reveal-delay-2 lg:col-span-5 bg-white p-8 md:p-10 rounded-[20px] ambient-shadow flex flex-col gap-6">
-        <blockquote class="text-[#0F1F3D] leading-relaxed" data-i18n="t1Quote">Работать с Варей было спокойно и честно. Хотя она слышала мой вопрос впервые, казалось, что она точно знает, какие вопросы задавать и в какую сторону меня вести. Она ни разу не сказала, что мне нужно сделать, чтобы достичь цели, но её вопросы помогли мне понять некоторые вещи и посмотреть в глаза тому, на что у меня, наверное, раньше не хватало смелости. Большое спасибо! Мне очень понравилось!</blockquote>
-        <figcaption class="text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t1Name">Отзыв клиента · перевод с английского</figcaption>
-        <!-- Russian page: the client's own words, one tap away from the translation -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+      <figure class="reveal bg-white p-8 md:p-10 rounded-[20px] ambient-shadow flex flex-col gap-6">
+        <p class="review-pull review-pull--card reveal" data-i18n="t1Pull">…её вопросы помогли мне понять некоторые вещи и <mark>посмотреть в глаза тому, на что у меня, наверное, раньше не хватало смелости</mark>.</p>
+        <blockquote class="text-[15px] text-[#0F1F3D]/80 leading-relaxed" data-i18n="t1Quote">Работать с Варей было спокойно и честно. Хотя она слышала мой вопрос впервые, казалось, что она точно знает, какие вопросы задавать и в какую сторону меня вести. Она ни разу не сказала, что мне нужно сделать, чтобы достичь цели, но её вопросы помогли мне понять некоторые вещи и посмотреть в глаза тому, на что у меня, наверное, раньше не хватало смелости. Большое спасибо! Мне очень понравилось!</blockquote>
+        <figcaption class="mt-auto text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t1Name">Отзыв клиента · перевод с английского</figcaption>
         <details class="review-orig">
           <summary data-i18n="t1OrigLabel">Оригинал на английском</summary>
           <p lang="en">Working with Varya felt safe and honest. Even though she heard my question for the first time, it felt like she knew exactly what questions to ask and in which direction to lead me. She never told me what I need to do to reach my goal, but her questions made me understand and face some things I probably didn&rsquo;t have the courage to face. Thank you very much! I thoroughly enjoyed the experience!</p>
         </details>
-      </div>
-    </figure>
+      </figure>
+      <figure class="reveal bg-white p-8 md:p-10 rounded-[20px] ambient-shadow flex flex-col gap-6">
+        <p class="review-pull review-pull--card reveal" data-i18n="t2Pull">…когда я упиралась в тупик, <mark>она находила вопрос, который помогал двигаться дальше</mark>.</p>
+        <blockquote class="text-[15px] text-[#0F1F3D]/80 leading-relaxed" data-i18n="t2Quote">С Варей очень комфортно. Нет ни давления, ни оценки. Сложилась доверительная атмосфера, в которой легко говорить открыто.<br/><br/>При этом разговор не стоит на месте: когда я упиралась в тупик, она находила вопрос, который помогал двигаться дальше. По той же причине сессия не пропадает, даже если приходишь без готовой темы: то, что действительно волнует, само раскрывается по ходу разговора.<br/><br/>Отдельно хочу отметить, как она держит фокус. Я часто запутывалась в своих мыслях и уходила в сторону, а Варя возвращала меня к исходной теме вопросом: «Смотри, мы начинали с этого. Хочешь вернуться туда или остаться в том, куда мы сейчас пришли?» Решение оставалось за мной, но я снова видела, где нахожусь. Благодаря этому к концу каждой сессии я ясно понимала, какая у меня была цель, достигла ли я её, а если свернула, то где именно.<br/><br/>Спасибо Варе за эту работу!</blockquote>
+        <figcaption class="mt-auto text-xs font-bold text-on-surface-variant uppercase tracking-widest" data-i18n="t2Name">Отзыв клиента</figcaption>
+      </figure>
+    </div>
+    <!-- English page only: "Varya" in the reviews may not read as Varvara -->
+
   </div>
 </section>
 
