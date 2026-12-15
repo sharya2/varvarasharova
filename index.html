@@ -474,6 +474,39 @@
   }
   @media (min-width: 768px)  { .review-pull { font-size: 34px; } }
   @media (min-width: 1280px) { .review-pull { font-size: 40px; } }
+  /* Workbook: a garland over the section and the PDF drawn as a book.
+     Flat colours only. Page edges are stacked offset shadows, no blur. */
+  .wb-garland { position: absolute; top: 0; left: 0; width: 100%; height: 90px; }
+  .wb-bulb ellipse { animation: wb-twinkle 2.4s ease-in-out var(--d) infinite; }
+  @keyframes wb-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .wb-bulb ellipse { animation: none; } }
+
+  .wb-book { position: relative; width: 100%; max-width: 330px; transform: rotate(-3deg); }
+  .wb-cover {
+    position: relative; aspect-ratio: 3 / 4;
+    background: #0F1F3D; border-radius: 4px 14px 14px 4px;
+    padding: 2rem 2rem 2rem 2.75rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 4px 4px 0 #FAFAF6, 5px 5px 0 #D9D6CB, 8px 8px 0 #FAFAF6,
+                9px 9px 0 #D9D6CB, 12px 12px 0 #FAFAF6, 13px 13px 0 #D9D6CB;
+  }
+  /* spine: a darker band with a crease line */
+  .wb-cover::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 16px;
+    background: #0A1630; border-radius: 4px 0 0 4px;
+    border-right: 1px solid rgba(184, 202, 234, 0.25);
+  }
+  .wb-tree { width: 44px; height: 55px; align-self: flex-end; margin-right: 0.25rem; }
+  .wb-bookmark {
+    position: absolute; z-index: 1; right: 22%; bottom: -34px; width: 16px; height: 50px;
+    background: #2952A3; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  }
+  .wb-tag {
+    position: absolute; z-index: 2; right: calc(22% - 46px); bottom: -46px;
+    background: #FAFAF6; color: #0F1F3D; transform: rotate(10deg);
+    font-family: 'EB Garamond', serif; font-style: italic; font-size: 15px;
+    padding: 2px 12px; border-radius: 4px; border: 1px solid #D9D6CB;
+  }
   /* In a review card the key line is smaller, so two cards sit side by side */
   .review-pull--card { font-size: 22px; line-height: 1.3; }
   @media (min-width: 768px)  { .review-pull--card { font-size: 24px; } }
@@ -589,6 +622,63 @@
     </div>
   </div>
 </section>
+
+<!-- Year-end workbook, a New Year gift: free printable PDF, one file per
+     language (wbHref points the Russian page at its own PDF). Offered until
+     31 January: the script after this section removes it from 1 February
+     (Munich time), so the deadline on the page stays true. The PDFs stay
+     reachable by direct link. -->
+<section id="workbook" class="relative bg-[#F5F3EC] pt-28 md:pt-36 pb-20 md:pb-28 px-5 sm:px-8 scroll-mt-16 overflow-hidden">
+  <!-- New Year garland across the top of the section; bulbs twinkle unless
+       reduced motion is on. Decorative. -->
+  <svg class="wb-garland" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.0 L10 15.1 L20 17.8 L30 20.3 L40 22.7 L50 25.0 L60 27.3 L70 29.5 L80 31.6 L90 33.6 L100 35.6 L110 37.5 L120 39.3 L130 41.0 L140 42.6 L150 44.2 L160 45.7 L170 47.1 L180 48.4 L190 49.6 L200 50.7 L210 51.7 L220 52.6 L230 53.4 L240 54.1 L250 54.6 L260 55.1 L270 55.5 L280 55.8 L290 55.9 L300 56.0 L310 55.9 L320 55.8 L330 55.5 L340 55.1 L350 54.6 L360 54.1 L370 53.4 L380 52.6 L390 51.7 L400 50.7 L410 49.6 L420 48.4 L430 47.1 L440 45.7 L450 44.2 L460 42.6 L470 41.0 L480 39.3 L490 37.5 L500 35.6 L510 33.6 L520 31.6 L530 29.5 L540 27.3 L550 25.0 L560 22.7 L570 20.3 L580 17.8 L590 15.1 L600 12.0 L610 15.1 L620 17.8 L630 20.3 L640 22.7 L650 25.0 L660 27.3 L670 29.5 L680 31.6 L690 33.6 L700 35.6 L710 37.5 L720 39.3 L730 41.0 L740 42.6 L750 44.2 L760 45.7 L770 47.1 L780 48.4 L790 49.6 L800 50.7 L810 51.7 L820 52.6 L830 53.4 L840 54.1 L850 54.6 L860 55.1 L870 55.5 L880 55.8 L890 55.9 L900 56.0 L910 55.9 L920 55.8 L930 55.5 L940 55.1 L950 54.6 L960 54.1 L970 53.4 L980 52.6 L990 51.7 L1000 50.7 L1010 49.6 L1020 48.4 L1030 47.1 L1040 45.7 L1050 44.2 L1060 42.6 L1070 41.0 L1080 39.3 L1090 37.5 L1100 35.6 L1110 33.6 L1120 31.6 L1130 29.5 L1140 27.3 L1150 25.0 L1160 22.7 L1170 20.3 L1180 17.8 L1190 15.1 L1200 12.0" stroke="#0F1F3D" stroke-opacity=".35" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/><g class="wb-bulb" style="--d:0.4s" transform="translate(75 30.5)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#B8CAEA"/></g><g class="wb-bulb" style="--d:0.8s" transform="translate(150 44.2)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#0F1F3D"/></g><g class="wb-bulb" style="--d:1.2s" transform="translate(225 53.0)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#2952A3"/></g><g class="wb-bulb" style="--d:1.6s" transform="translate(300 56.0)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#B8CAEA"/></g><g class="wb-bulb" style="--d:0.0s" transform="translate(375 53.0)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#0F1F3D"/></g><g class="wb-bulb" style="--d:0.4s" transform="translate(450 44.2)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#2952A3"/></g><g class="wb-bulb" style="--d:0.8s" transform="translate(525 30.5)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#B8CAEA"/></g><g class="wb-bulb" style="--d:1.2s" transform="translate(600 12.0)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#0F1F3D"/></g><g class="wb-bulb" style="--d:1.6s" transform="translate(675 30.5)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#2952A3"/></g><g class="wb-bulb" style="--d:0.0s" transform="translate(750 44.2)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#B8CAEA"/></g><g class="wb-bulb" style="--d:0.4s" transform="translate(825 53.0)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#0F1F3D"/></g><g class="wb-bulb" style="--d:0.8s" transform="translate(900 56.0)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#2952A3"/></g><g class="wb-bulb" style="--d:1.2s" transform="translate(975 53.0)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#B8CAEA"/></g><g class="wb-bulb" style="--d:1.6s" transform="translate(1050 44.2)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#0F1F3D"/></g><g class="wb-bulb" style="--d:0.0s" transform="translate(1125 30.5)"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#0F1F3D"/><ellipse cx="0" cy="12" rx="6" ry="8" fill="#2952A3"/></g></svg>
+  <div class="max-w-[1216px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="lg:col-span-7">
+      <p class="reveal text-xs font-bold text-[#2952A3] tracking-widest uppercase mb-3" data-i18n="wbLabel">A New Year gift · until 31 January</p>
+      <h2 class="reveal text-3xl md:text-4xl font-bold text-[#0F1F3D] mb-5" data-i18n="wbH2">THIS YEAR <em class="serif-italic text-[#2952A3]">COUNTED</em></h2>
+      <p class="reveal reveal-delay-1 text-on-surface-variant leading-relaxed mb-8 max-w-xl" data-i18n="wbP">My New Year gift to you: a year-end reflection, made for paper. Seven short steps to look back at the year, give yourself credit, let go of what&rsquo;s heavy, and step into the new one with a few tiny experiments instead of resolutions.</p>
+      <ol class="reveal reveal-delay-1 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 mb-10 max-w-xl">
+          <li class="flex items-baseline gap-3"><span class="text-xs font-bold text-[#2952A3] w-5 shrink-0">01</span><span class="font-bold text-[#0F1F3D]" data-i18n="wbStep1">Remember</span></li>
+          <li class="flex items-baseline gap-3"><span class="text-xs font-bold text-[#2952A3] w-5 shrink-0">02</span><span class="font-bold text-[#0F1F3D]" data-i18n="wbStep2">Give yourself credit</span></li>
+          <li class="flex items-baseline gap-3"><span class="text-xs font-bold text-[#2952A3] w-5 shrink-0">03</span><span class="font-bold text-[#0F1F3D]" data-i18n="wbStep3">Learn</span></li>
+          <li class="flex items-baseline gap-3"><span class="text-xs font-bold text-[#2952A3] w-5 shrink-0">04</span><span class="font-bold text-[#0F1F3D]" data-i18n="wbStep4">Notice</span></li>
+          <li class="flex items-baseline gap-3"><span class="text-xs font-bold text-[#2952A3] w-5 shrink-0">05</span><span class="font-bold text-[#0F1F3D]" data-i18n="wbStep5">Let go</span></li>
+          <li class="flex items-baseline gap-3"><span class="text-xs font-bold text-[#2952A3] w-5 shrink-0">06</span><span class="font-bold text-[#0F1F3D]" data-i18n="wbStep6">Dream</span></li>
+          <li class="flex items-baseline gap-3"><span class="text-xs font-bold text-[#2952A3] w-5 shrink-0">07</span><span class="font-bold text-[#0F1F3D]" data-i18n="wbStep7">Begin</span></li>
+      </ol>
+      <div class="reveal reveal-delay-2 flex flex-col sm:flex-row sm:items-center gap-4">
+        <a href="/workbook/varvara-sharova-year-in-review.pdf" data-i18n-href="wbHref" download class="inline-block text-center bg-[#0F1F3D] text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest hover:bg-[#2952A3] transition-colors" data-i18n="wbCta">GET YOUR GIFT</a>
+        <p class="text-xs text-on-surface-variant" data-i18n="wbMeta">PDF · 13 pages · free until 31 January</p>
+      </div>
+    </div>
+    <!-- The workbook as a book: navy cover with a spine, stacked page edges,
+         a ribbon bookmark with a tag, and a line-art tree like the PDF's step
+         icons. Decorative. -->
+    <div class="reveal reveal-delay-2 lg:col-span-5 flex justify-center py-6" aria-hidden="true">
+      <div class="wb-book">
+        <span class="wb-bookmark"></span>
+        <span class="wb-tag" data-i18n="wbCoverGift">for you</span>
+        <div class="wb-cover">
+          <div class="flex justify-between text-[10px] font-bold tracking-widest uppercase text-[#B8CAEA]/70">
+            <span data-i18n="wbCoverName">Varvara Sharova</span><span data-i18n="wbCoverTag">Year-end reflection</span>
+          </div>
+          <svg class="wb-tree" viewBox="0 0 48 60" fill="none" stroke="#B8CAEA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 4 L36 22 H29 L40 38 H31 L44 52 H4 L17 38 H8 L19 22 H12 Z"/><path d="M24 52 V58"/></svg>
+          <div>
+            <p class="text-white font-extrabold text-3xl md:text-4xl leading-[0.95] mb-6" data-i18n="wbCoverTitle">THIS YEAR COUNTED</p>
+            <span class="block w-10 h-px bg-[#B8CAEA] mb-6"></span>
+            <p class="text-[10px] font-bold tracking-widest uppercase text-[#B8CAEA]/70" data-i18n="wbCoverMeta">7 short steps · at least 2 hours</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // The gift is offered until 31 January: from 1 February (Munich) the section goes.
+  if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) {
+    var wb = document.getElementById('workbook'); if (wb) wb.remove();
+  }
+</script>
 
 <!-- Pain Points (also the "Who it's for" nav target) -->
 <section id="pain" class=" py-20 md:py-28 px-5 sm:px-8 scroll-mt-16">
